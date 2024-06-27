@@ -7,6 +7,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Tenon.Infra.Windows.Win32" Version="0.0.1-alpha-202406271301" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\Mortise.ChromiumAccessibility\Mortise.ChromiumAccessibility.csproj" />
   </ItemGroup>
 

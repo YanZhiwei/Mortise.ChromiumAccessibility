@@ -5,11 +5,11 @@ namespace Mortise.ChromiumAccessibility.Puppeteer;
 [Serializable]
 public sealed class PuppeteerChromiumAccessible : Accessible
 {
-    private readonly ChromiumAccessibleMetadata _metadata;
+    private readonly ChromiumAccessibleContext _context;
 
-    public PuppeteerChromiumAccessible(ChromiumAccessibleMetadata metadata)
+    public PuppeteerChromiumAccessible(ChromiumAccessibleContext context)
     {
-        _metadata = metadata ?? throw new ArgumentNullException(nameof(metadata));
+        _context = context ?? throw new ArgumentNullException(nameof(context));
     }
 
     public override void Record(object component)

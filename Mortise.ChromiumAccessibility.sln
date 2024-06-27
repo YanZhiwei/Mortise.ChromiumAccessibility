@@ -4,15 +4,21 @@ VisualStudioVersion = 17.10.35013.160
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Mortise.ChromiumAccessibility", "Mortise.ChromiumAccessibility\Mortise.ChromiumAccessibility.csproj", "{51824E11-68B9-41CD-ACBE-951EBE625E95}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mortise.ChromiumAccessibility.Puppeteer", "Mortise.ChromiumAccessibility.Puppeteer\Mortise.ChromiumAccessibility.Puppeteer.csproj", "{5C5BD20A-41E0-464B-81AD-5C45BCAC9C1B}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Mortise.ChromiumAccessibility.Puppeteer", "Mortise.ChromiumAccessibility.Puppeteer\Mortise.ChromiumAccessibility.Puppeteer.csproj", "{5C5BD20A-41E0-464B-81AD-5C45BCAC9C1B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mortise.ChromiumAccessibility.Puppeteer.Extensions", "Mortise.ChromiumAccessibility.Puppeteer.Extensions\Mortise.ChromiumAccessibility.Puppeteer.Extensions.csproj", "{60EC09BC-8504-438D-A70D-168F284E9FC2}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Mortise.ChromiumAccessibility.Puppeteer.Extensions", "Mortise.ChromiumAccessibility.Puppeteer.Extensions\Mortise.ChromiumAccessibility.Puppeteer.Extensions.csproj", "{60EC09BC-8504-438D-A70D-168F284E9FC2}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mortise.ChromeAccessibility.Windows", "Mortise.ChromeAccessibility.Windows\Mortise.ChromeAccessibility.Windows.csproj", "{FFF7602D-28D7-472A-B727-1E32DFA84711}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Mortise.ChromeAccessibility.Windows", "Mortise.ChromeAccessibility.Windows\Mortise.ChromeAccessibility.Windows.csproj", "{FFF7602D-28D7-472A-B727-1E32DFA84711}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mortise.EdgeAccessibility.Windows", "Mortise.EdgeAccessibility.Windows\Mortise.EdgeAccessibility.Windows.csproj", "{607A352A-C9C7-4F29-A52D-CE9D1895FA50}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Mortise.EdgeAccessibility.Windows", "Mortise.EdgeAccessibility.Windows\Mortise.EdgeAccessibility.Windows.csproj", "{607A352A-C9C7-4F29-A52D-CE9D1895FA50}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mortise.ChromiumAccessibility.NativeMessageHost", "Mortise.ChromiumAccessibility.NativeMessageHost\Mortise.ChromiumAccessibility.NativeMessageHost.csproj", "{9260F56B-7961-404C-A25B-FF6C655BF57E}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Mortise.ChromiumAccessibility.NativeMessageHost", "Mortise.ChromiumAccessibility.NativeMessageHost\Mortise.ChromiumAccessibility.NativeMessageHost.csproj", "{9260F56B-7961-404C-A25B-FF6C655BF57E}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{B7A86835-6F5E-4961-97AD-08D6EE0509C0}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Mortise.ChromiumAccessibility.PuppeteerTests", "test\Mortise.ChromiumAccessibility.PuppeteerTests\Mortise.ChromiumAccessibility.PuppeteerTests.csproj", "{00B1BAAA-D808-459E-822D-14C6C19665C8}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Mortise.ChromeAccessibility.WindowsTests", "test\Mortise.ChromeAccessibility.WindowsTests\Mortise.ChromeAccessibility.WindowsTests.csproj", "{329BD350-5374-41FF-9565-E3A7AE23FF85}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -44,9 +50,21 @@ Global
 		{9260F56B-7961-404C-A25B-FF6C655BF57E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9260F56B-7961-404C-A25B-FF6C655BF57E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{9260F56B-7961-404C-A25B-FF6C655BF57E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00B1BAAA-D808-459E-822D-14C6C19665C8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00B1BAAA-D808-459E-822D-14C6C19665C8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00B1BAAA-D808-459E-822D-14C6C19665C8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00B1BAAA-D808-459E-822D-14C6C19665C8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{329BD350-5374-41FF-9565-E3A7AE23FF85}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{329BD350-5374-41FF-9565-E3A7AE23FF85}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{329BD350-5374-41FF-9565-E3A7AE23FF85}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{329BD350-5374-41FF-9565-E3A7AE23FF85}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{00B1BAAA-D808-459E-822D-14C6C19665C8} = {B7A86835-6F5E-4961-97AD-08D6EE0509C0}
+		{329BD350-5374-41FF-9565-E3A7AE23FF85} = {B7A86835-6F5E-4961-97AD-08D6EE0509C0}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {68D9A371-1A39-4318-9A37-9193A5FC9194}
