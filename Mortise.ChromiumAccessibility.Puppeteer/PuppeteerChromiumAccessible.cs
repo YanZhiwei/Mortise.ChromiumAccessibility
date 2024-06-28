@@ -1,4 +1,7 @@
-﻿using Mortise.Accessibility.Abstractions;
+﻿using System.Diagnostics;
+using Mortise.Accessibility.Abstractions;
+using Mortise.ChromiumAccessibility.Puppeteer.Options;
+using PuppeteerSharp;
 
 namespace Mortise.ChromiumAccessibility.Puppeteer;
 
@@ -6,10 +9,12 @@ namespace Mortise.ChromiumAccessibility.Puppeteer;
 public sealed class PuppeteerChromiumAccessible : Accessible
 {
     private readonly ChromiumAccessibleContext _context;
+    private Lazy<ChromiumAccessibleMetadata> _metadata;
 
     public PuppeteerChromiumAccessible(ChromiumAccessibleContext context)
     {
         _context = context ?? throw new ArgumentNullException(nameof(context));
+        _metadata = new Lazy<ChromiumAccessibleMetadata>(() => _context.GetMetadata());
     }
 
     public override void Record(object component)
@@ -22,21 +27,31 @@ public sealed class PuppeteerChromiumAccessible : Accessible
         throw new NotImplementedException();
     }
 
-    public override void Launch()
+    public override async Task<Process> LaunchAsync<T>(T options)
+    {
+        if (options is not PuppeteerLaunchOptions puppeteerLaunchOptions)
+            throw new NotSupportedException(nameof(options));
+        var browser = await PuppeteerSharp.Puppeteer.LaunchAsync(
+                new LaunchOptions
+                {
+                    Headless = puppeteerLaunchOptions.Headless,
+                    IgnoreHTTPSErrors = puppeteerLaunchOptions.IgnoreHttpsErrors,
+                    ExecutablePath = _metadata.Value.ExecutablePath
+                })
+            .ConfigureAwait(false);
+        return browser.Process;
+    }
+
+    public override Task<Process> AttachAsync<T>(T options)
     {
         throw new NotImplementedException();
     }
 
-
-    public override void Attach()
+    public override Task<bool> CloseAsync()
     {
         throw new NotImplementedException();
     }
 
-    public override void Close()
-    {
-        throw new NotImplementedException();
-    }
 
     protected override string GenerateUniqueId()
     {

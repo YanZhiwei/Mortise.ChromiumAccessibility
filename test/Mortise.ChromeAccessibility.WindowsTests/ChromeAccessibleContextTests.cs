@@ -23,7 +23,7 @@ public class ChromeAccessibleContextTests
     public void GetMetadataTest()
     {
         var actual = _accessibleContext.GetMetadata();
-        Assert.IsNotNull(actual.InstalledPath);
+        Assert.IsNotNull(actual.ExecutablePath);
     }
 
     [TestMethod]

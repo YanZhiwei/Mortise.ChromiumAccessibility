@@ -13,7 +13,7 @@ public sealed class ChromeAccessibleContext : ChromiumAccessibleContext
         return Process.GetProcessesByName("chrome");
     }
 
-    private string? GetInstalled()
+    private string? GetExecutablePath()
     {
         var path = Registry.GetValue(@"HKEY_CLASSES_ROOT\ChromeHTML\shell\open\command", null, null) as string;
         if (path != null)
@@ -57,10 +57,10 @@ public sealed class ChromeAccessibleContext : ChromiumAccessibleContext
         var mainWindowHandle = GetMainWindowHandle();
         if (mainWindowHandle == IntPtr.Zero)
             return Rectangle.Empty;
-        var renderWidgetHostHwnd = Window.FindEx(mainWindowHandle, "Chrome_RenderWidgetHostHWND");
-        if (renderWidgetHostHwnd == IntPtr.Zero)
+        var renderWidgetHostHWnd = Window.FindEx(mainWindowHandle, "Chrome_RenderWidgetHostHWND");
+        if (renderWidgetHostHWnd == IntPtr.Zero)
             return Rectangle.Empty;
-        var rect = Window.GetRect(renderWidgetHostHwnd);
+        var rect = Window.GetRect(renderWidgetHostHWnd);
         if (rect == null || rect.Value.IsEmpty) return Rectangle.Empty;
         return new Rectangle(rect.Value.X, rect.Value.Y, rect.Value.Width, rect.Value.Height);
     }
@@ -81,7 +81,7 @@ public sealed class ChromeAccessibleContext : ChromiumAccessibleContext
         {
             SupportedProcessNames = ["chrome"],
             IdentityString = "chrome",
-            InstalledPath = GetInstalled(),
+            ExecutablePath = GetExecutablePath(),
             Name = "chrome"
         };
         return metadata;

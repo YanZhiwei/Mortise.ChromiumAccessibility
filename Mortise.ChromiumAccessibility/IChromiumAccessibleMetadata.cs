@@ -6,7 +6,7 @@ public class ChromiumAccessibleMetadata : IAccessibleMetadata
 {
     public string Name { get; set; }
 
-    public string InstalledPath { get; set; }
+    public string ExecutablePath { get; set; }
 
     public HashSet<string> Profiles { get; set; }
 
