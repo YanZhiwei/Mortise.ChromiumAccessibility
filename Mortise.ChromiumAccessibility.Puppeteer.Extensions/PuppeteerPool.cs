@@ -24,10 +24,11 @@ public sealed class PuppeteerPool
         if (!PuppeteerMetadataDict.TryAdd(keyId, new PuppeteerMetadata
             {
                 BrowserType = browser.BrowserType,
-                CreatedTime = DateTime.UtcNow,
+                CreatedTime = DateTimeOffset.UtcNow,
                 MainWindowHandle = browser.Process.MainWindowHandle,
                 ProcessId = browser.Process.Id,
-                WebSocketEndpoint = browser.WebSocketEndpoint
+                WebSocketEndpoint = browser.WebSocketEndpoint,
+                Browser = browser
             }))
             throw new PuppeteerPoolException("Launch failed");
         browser.Closed += Browser_Closed;

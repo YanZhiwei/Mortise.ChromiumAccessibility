@@ -4,8 +4,10 @@ using Mortise.Accessibility.Abstractions;
 namespace Mortise.ChromiumAccessibility;
 
 [Serializable]
-public class ChromiumAccessible : Accessible
+public class ChromiumAccessible(ChromiumAccessibleContext context) : Accessible
 {
+    protected readonly ChromiumAccessibleContext Context = context ?? throw new ArgumentNullException(nameof(context));
+
     public override void Record(object component)
     {
         throw new NotImplementedException();
@@ -30,7 +32,6 @@ public class ChromiumAccessible : Accessible
     {
         throw new NotImplementedException();
     }
-
 
     protected override string GenerateUniqueId()
     {

@@ -8,5 +8,7 @@ public sealed class PuppeteerMetadata
     public string? WebSocketEndpoint { get; set; }
     public IntPtr MainWindowHandle { get; set; }
     public int ProcessId { get; set; }
-    public DateTime CreatedTime { get; set; }
+    public DateTimeOffset CreatedTime { get; set; }
+
+    public IBrowser Browser { get; set; }
 }
