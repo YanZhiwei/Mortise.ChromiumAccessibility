@@ -1,3 +1,3 @@
-﻿namespace Mortise.ChromiumAccessibility.Puppeteer.Extensions.Exceptions;
+﻿namespace Mortise.ChromiumAccessibility.Puppeteer.Exceptions;
 
 public class PuppeteerPoolException(string message, Exception ex = null) : InvalidOperationException(message, ex);

@@ -2,16 +2,10 @@
 
 namespace Mortise.ChromiumAccessibility.Puppeteer;
 
-public sealed class PuppeteerChromiumPageAccessible : IPageAccessible
+public sealed class PuppeteerPageAccessible(IBrowser browser, IPage page) : IPageAccessible
 {
-    private readonly IBrowser _browser;
-    private readonly IPage _page;
-
-    public PuppeteerChromiumPageAccessible(IBrowser browser, IPage page)
-    {
-        _browser = browser ?? throw new ArgumentNullException(nameof(browser));
-        _page = page ?? throw new ArgumentNullException(nameof(page));
-    }
+    private readonly IBrowser _browser = browser ?? throw new ArgumentNullException(nameof(browser));
+    private readonly IPage _page = page ?? throw new ArgumentNullException(nameof(page));
 
     public bool IsActive { get; }
     public bool IsReady { get; }

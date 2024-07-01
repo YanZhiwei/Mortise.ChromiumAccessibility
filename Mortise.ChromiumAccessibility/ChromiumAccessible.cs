@@ -7,6 +7,8 @@ namespace Mortise.ChromiumAccessibility;
 public class ChromiumAccessible(ChromiumAccessibleContext context) : Accessible
 {
     protected readonly ChromiumAccessibleContext Context = context ?? throw new ArgumentNullException(nameof(context));
+    protected Lazy<ChromiumAccessibleMetadata> Metadata = new(context.GetMetadata);
+    public IBrowserAccessible[]? Browsers { get; protected set; }
 
     public override void Record(object component)
     {
