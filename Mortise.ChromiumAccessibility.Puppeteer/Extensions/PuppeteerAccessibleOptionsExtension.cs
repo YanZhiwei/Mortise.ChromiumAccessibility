@@ -10,7 +10,7 @@ internal class PuppeteerAccessibleOptionsExtension(ChromiumAccessibleOptions opt
 
     public void AddAccessible(IServiceCollection services)
     {
-        services.AddSingleton<ChromiumAccessible, PuppeteerAccessible>();
+        services.AddSingleton<IAccessibleAction, PuppeteerAccessibleAction>();
         services.AddSingleton<IBrowserAccessible, PuppeteerBrowserAccessible>();
         services.AddSingleton<IPageAccessible, PuppeteerPageAccessible>();
     }

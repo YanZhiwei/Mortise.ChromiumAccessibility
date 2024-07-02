@@ -1,15 +1,22 @@
-﻿using System.Diagnostics;
-using Mortise.Accessibility.Abstractions;
-using Mortise.Accessibility.Abstractions.Options;
+﻿using Mortise.Accessibility.Abstractions;
+using Mortise.ChromiumAccessibility.Options;
 
 namespace Mortise.ChromiumAccessibility;
 
 [Serializable]
-public class ChromiumAccessible(ChromiumAccessibleContext context) : Accessible
+public class ChromiumAccessible : Accessible
 {
-    protected readonly ChromiumAccessibleContext Context = context ?? throw new ArgumentNullException(nameof(context));
-    protected Lazy<ChromiumAccessibleMetadata> Metadata = new(context.GetMetadata);
-    public IBrowserAccessible[]? Browsers { get; protected set; }
+    private readonly IAccessibleAction _accessibleAction;
+    private readonly IAccessibleContext _context;
+    private Lazy<ChromiumAccessibleMetadata> _metadata;
+
+    public ChromiumAccessible(IAccessibleContext context, IAccessibleAction accessibleAction)
+    {
+        _context = context ?? throw new ArgumentNullException(nameof(context));
+        _accessibleAction = accessibleAction ?? throw new ArgumentNullException(nameof(accessibleAction));
+        _metadata = new Lazy<ChromiumAccessibleMetadata>(() => _context.GetMetadata());
+    }
+
 
     public override void Record(object component)
     {
@@ -21,19 +28,10 @@ public class ChromiumAccessible(ChromiumAccessibleContext context) : Accessible
         throw new NotImplementedException();
     }
 
-    public override Task<Process?> LaunchAsync(LaunchOptions options, int timeoutSeconds = 30)
+    public async Task<IBrowserAccessible?> LaunchAsync(LaunchOptions options, int timeoutSeconds = 30)
     {
-        throw new NotImplementedException();
-    }
-
-    public override Task<Process?> AttachAsync(AttachOptions options, int timeoutSeconds = 30)
-    {
-        throw new NotImplementedException();
-    }
-
-    public override Task<bool> CloseAsync(CloseOptions options, int timeoutSeconds = 30)
-    {
-        throw new NotImplementedException();
+        options.ExecutablePath = _metadata.Value.ExecutablePath;
+        return await _accessibleAction.LaunchAsync(options, timeoutSeconds);
     }
 
     protected override string GenerateUniqueId()

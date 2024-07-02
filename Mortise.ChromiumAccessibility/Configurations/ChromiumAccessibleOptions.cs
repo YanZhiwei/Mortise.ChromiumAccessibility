@@ -5,7 +5,7 @@ public sealed class ChromiumAccessibleOptions
     internal IList<IChromiumAccessibleOptionsExtension> AccessibleOptions { get; } =
         new List<IChromiumAccessibleOptionsExtension>();
 
-    public ChromiumAccessibleContext Context { get; set; }
+    public IAccessibleContext Context { get; set; }
 
     public void RegisterAccessible(IChromiumAccessibleOptionsExtension accessibleOptionsExtension)
     {

@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics;
+using Mortise.ChromiumAccessibility.Puppeteer.Extensions;
 using PuppeteerSharp;
 
 namespace Mortise.ChromiumAccessibility.Puppeteer;
@@ -14,6 +15,7 @@ public sealed class PuppeteerBrowserAccessible : IBrowserAccessible
     }
 
     public Process Process { get; }
+    public string UniqueId => _browser?.GetKeyId();
 
     public async Task<IPageAccessible[]?> GetAllAsync()
     {
@@ -35,5 +37,10 @@ public sealed class PuppeteerBrowserAccessible : IBrowserAccessible
     public Task<bool> CloseAsync()
     {
         throw new NotImplementedException();
+    }
+
+    public override int GetHashCode()
+    {
+        return _browser.GetKeyId().GetHashCode();
     }
 }

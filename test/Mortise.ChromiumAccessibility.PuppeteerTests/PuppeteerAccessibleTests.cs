@@ -48,12 +48,16 @@ public class PuppeteerAccessibleTests
     {
         using (var scope = _serviceProvider.CreateScope())
         {
-            var accessible = scope.ServiceProvider.GetRequiredService<ChromiumAccessible>();
-            var process = await accessible.LaunchAsync(new PuppeteerLaunchOptions
+            var accessible = scope.ServiceProvider.GetRequiredService<Accessible>();
+            if (accessible is ChromiumAccessible chromiumAccessible)
             {
-                IgnoreHttpsErrors = true
-            });
-            Assert.IsNotNull(process);
+                var browserAccessible = await chromiumAccessible.LaunchAsync(new PuppeteerLaunchOptions
+                {
+                    IgnoreHttpsErrors = true
+                });
+                Assert.IsNotNull(browserAccessible);
+
+            }
         }
     }
 

@@ -4,36 +4,36 @@ using Mortise.ChromiumAccessibility;
 
 namespace Mortise.EdgeAccessibility.Windows
 {
-    public sealed class EdgeAccessibleContext : ChromiumAccessibleContext
+    public sealed class EdgeAccessibleContext : IAccessibleContext
     {
-        public override Process[] GetRunningProcess()
+        public  Process[] GetRunningProcess()
         {
             throw new NotImplementedException();
         }
 
       
 
-        public override Rectangle GetBoundingRectangle()
+        public  Rectangle GetBoundingRectangle()
         {
             throw new NotImplementedException();
         }
 
-        public override Rectangle GetRenderWidgetBoundingRectangle()
+        public  Rectangle GetRenderWidgetBoundingRectangle()
         {
             throw new NotImplementedException();
         }
 
-        public override void SetMaximize()
+        public  void SetMaximize()
         {
             throw new NotImplementedException();
         }
 
-        public override void SetMinimize()
+        public  void SetMinimize()
         {
             throw new NotImplementedException();
         }
 
-        public override ChromiumAccessibleMetadata GetMetadata()
+        public  ChromiumAccessibleMetadata GetMetadata()
         {
             throw new NotImplementedException();
         }

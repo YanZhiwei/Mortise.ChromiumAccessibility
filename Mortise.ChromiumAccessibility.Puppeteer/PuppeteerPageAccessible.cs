@@ -10,7 +10,7 @@ public sealed class PuppeteerPageAccessible(IBrowser browser, IPage page) : IPag
     public bool IsActive { get; }
     public bool IsReady { get; }
     public string Title { get; }
-    public string Url { get; }
+    public string Url => _page.Url;
 
     public Task<bool> SetActivateAsync(bool bringWindowToFront = false)
     {

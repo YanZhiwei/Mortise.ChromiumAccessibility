@@ -6,11 +6,55 @@ using Process = System.Diagnostics.Process;
 
 namespace Mortise.ChromeAccessibility.Windows;
 
-public sealed class ChromeAccessibleContext : ChromiumAccessibleContext
+public sealed class ChromeAccessibleContext : IAccessibleContext
 {
-    public override Process[] GetRunningProcess()
+    public Process[] GetRunningProcess()
     {
         return Process.GetProcessesByName("chrome");
+    }
+
+    public Rectangle GetBoundingRectangle()
+    {
+        var mainWindowHandle = GetMainWindowHandle();
+        if (mainWindowHandle == IntPtr.Zero)
+            return Rectangle.Empty;
+        var rectangle = Window.GetExtendedFrameBounds(mainWindowHandle);
+        return rectangle ?? Rectangle.Empty;
+    }
+
+    public Rectangle GetRenderWidgetBoundingRectangle()
+    {
+        var mainWindowHandle = GetMainWindowHandle();
+        if (mainWindowHandle == IntPtr.Zero)
+            return Rectangle.Empty;
+        var renderWidgetHostHWnd = Window.FindEx(mainWindowHandle, "Chrome_RenderWidgetHostHWND");
+        if (renderWidgetHostHWnd == IntPtr.Zero)
+            return Rectangle.Empty;
+        var rect = Window.GetRect(renderWidgetHostHWnd);
+        if (rect == null || rect.Value.IsEmpty) return Rectangle.Empty;
+        return new Rectangle(rect.Value.X, rect.Value.Y, rect.Value.Width, rect.Value.Height);
+    }
+
+    public void SetMaximize()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void SetMinimize()
+    {
+        throw new NotImplementedException();
+    }
+
+    public ChromiumAccessibleMetadata GetMetadata()
+    {
+        var metadata = new ChromiumAccessibleMetadata
+        {
+            SupportedProcessNames = ["chrome"],
+            IdentityString = "chrome",
+            ExecutablePath = GetExecutablePath(),
+            BrowserType = SupportedBrowser.Chrome
+        };
+        return metadata;
     }
 
     private string? GetExecutablePath()
@@ -41,50 +85,6 @@ public sealed class ChromeAccessibleContext : ChromiumAccessibleContext
         prefixes = (string[])prefixes.Concat(new[] { programFilesX86 });
         path = prefixes.Select(prefix => Path.Combine(prefix, suffix)).FirstOrDefault(File.Exists);
         return path;
-    }
-
-    public override Rectangle GetBoundingRectangle()
-    {
-        var mainWindowHandle = GetMainWindowHandle();
-        if (mainWindowHandle == IntPtr.Zero)
-            return Rectangle.Empty;
-        var rectangle = Window.GetExtendedFrameBounds(mainWindowHandle);
-        return rectangle ?? Rectangle.Empty;
-    }
-
-    public override Rectangle GetRenderWidgetBoundingRectangle()
-    {
-        var mainWindowHandle = GetMainWindowHandle();
-        if (mainWindowHandle == IntPtr.Zero)
-            return Rectangle.Empty;
-        var renderWidgetHostHWnd = Window.FindEx(mainWindowHandle, "Chrome_RenderWidgetHostHWND");
-        if (renderWidgetHostHWnd == IntPtr.Zero)
-            return Rectangle.Empty;
-        var rect = Window.GetRect(renderWidgetHostHWnd);
-        if (rect == null || rect.Value.IsEmpty) return Rectangle.Empty;
-        return new Rectangle(rect.Value.X, rect.Value.Y, rect.Value.Width, rect.Value.Height);
-    }
-
-    public override void SetMaximize()
-    {
-        throw new NotImplementedException();
-    }
-
-    public override void SetMinimize()
-    {
-        throw new NotImplementedException();
-    }
-
-    public override ChromiumAccessibleMetadata GetMetadata()
-    {
-        var metadata = new ChromiumAccessibleMetadata
-        {
-            SupportedProcessNames = ["chrome"],
-            IdentityString = "chrome",
-            ExecutablePath = GetExecutablePath(),
-            Name = "chrome"
-        };
-        return metadata;
     }
 
     private IntPtr GetMainWindowHandle()

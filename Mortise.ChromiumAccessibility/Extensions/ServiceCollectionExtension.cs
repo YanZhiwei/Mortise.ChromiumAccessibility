@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using Mortise.Accessibility.Abstractions;
 using Mortise.ChromiumAccessibility.Configurations;
 using Tenon.Mapper.AutoMapper.Extensions;
 
@@ -15,8 +16,9 @@ public static class ServiceCollectionExtension
         setupAction(options);
         foreach (var serviceExtension in options.AccessibleOptions)
             serviceExtension.AddAccessible(services);
+        services.AddSingleton<Accessible, ChromiumAccessible>();
         services.AddSingleton(options);
-        services.AddSingleton<ChromiumAccessibleContext>(options.Context);
+        services.AddSingleton(options.Context);
         services.AddAutoMapperSetup(typeof(AutoMapperProfile).Assembly);
         return services;
     }

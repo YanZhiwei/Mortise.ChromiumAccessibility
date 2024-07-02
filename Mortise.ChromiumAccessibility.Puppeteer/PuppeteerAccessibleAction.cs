@@ -1,0 +1,63 @@
+﻿using System.Collections.Concurrent;
+using Mortise.ChromiumAccessibility.Puppeteer.Extensions;
+using Mortise.ChromiumAccessibility.Puppeteer.Options;
+using PuppeteerSharp;
+using LaunchOptions = Mortise.ChromiumAccessibility.Options.LaunchOptions;
+
+namespace Mortise.ChromiumAccessibility.Puppeteer;
+
+[Serializable]
+public sealed class PuppeteerAccessibleAction : IAccessibleAction
+{
+    private readonly SupportedBrowser _browserType;
+    private readonly IAccessibleContext _context;
+    private readonly Lazy<ChromiumAccessibleMetadata> _metadata;
+
+
+    private PuppeteerAccessibleAction(IAccessibleContext context)
+    {
+        _context = context ?? throw new ArgumentNullException(nameof(context));
+        _metadata = new Lazy<ChromiumAccessibleMetadata>(() => _context.GetMetadata());
+        _browserType = _metadata.Value.BrowserType;
+    }
+
+    public ConcurrentDictionary<SupportedBrowser, List<IBrowserAccessible>> BrowserAccessible { get; } = new();
+
+    public async Task<IBrowserAccessible?> LaunchAsync(LaunchOptions options, int timeoutSeconds = 30)
+    {
+        if (options is not PuppeteerLaunchOptions puppeteerLaunchOptions)
+            throw new NotSupportedException(nameof(options));
+        var browser = await PuppeteerSharp.Puppeteer.LaunchAsync(new PuppeteerSharp.LaunchOptions
+        {
+            ExecutablePath = puppeteerLaunchOptions.ExecutablePath,
+            Headless = puppeteerLaunchOptions.Headless,
+            IgnoreHTTPSErrors = puppeteerLaunchOptions.IgnoreHttpsErrors,
+            Timeout = (int)TimeSpan.FromSeconds(timeoutSeconds).TotalMilliseconds
+        }).ConfigureAwait(false);
+        var puppeteerBrowser = new PuppeteerBrowserAccessible(browser);
+        browser.Closed += Browser_Closed;
+        BrowserAccessible.AddOrUpdate(_browserType, [puppeteerBrowser], (key, oldValue) =>
+        {
+            oldValue.Add(puppeteerBrowser);
+            return oldValue;
+        });
+        return puppeteerBrowser;
+    }
+
+
+    private void Browser_Closed(object? sender, EventArgs e)
+    {
+        if (sender is IBrowser browser)
+        {
+            var keyId = browser.GetKeyId();
+            browser.Closed -= Browser_Closed;
+            if (BrowserAccessible.TryGetValue(_browserType, out var browserAccessibles))
+            {
+                if (!(browserAccessibles?.Any() ?? false)) return;
+                var browserAccessible = browserAccessibles.FirstOrDefault(c => c.UniqueId == keyId);
+                if (browserAccessible != null)
+                    browserAccessibles.Remove(browserAccessible);
+            }
+        }
+    }
+}
