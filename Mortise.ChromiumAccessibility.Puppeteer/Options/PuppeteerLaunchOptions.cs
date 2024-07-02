@@ -1,10 +1,8 @@
-﻿using Mortise.Accessibility.Abstractions.Options;
+﻿using Mortise.ChromiumAccessibility.Options;
 
 namespace Mortise.ChromiumAccessibility.Puppeteer.Options;
 
-public sealed class PuppeteerLaunchOptions : LaunchOptions
+public sealed class PuppeteerLaunchOptions : ChromiumLaunchOptions
 {
     public bool IgnoreHttpsErrors { get; set; }
-
-    public bool Headless { get; set; }
 }

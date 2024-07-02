@@ -9,11 +9,11 @@ using LaunchOptions = Mortise.Accessibility.Abstractions.Options.LaunchOptions;
 namespace Mortise.ChromiumAccessibility.Puppeteer;
 
 [Serializable]
-public sealed class PuppeteerChromiumAccessible(ChromiumAccessibleContext context) : ChromiumAccessible(context)
+public sealed class PuppeteerAccessible(ChromiumAccessibleContext context) : ChromiumAccessible(context)
 {
     private static readonly ConcurrentDictionary<string, PuppeteerMetadata> PuppeteerMetadataDict;
 
-    static PuppeteerChromiumAccessible()
+    static PuppeteerAccessible()
     {
         PuppeteerMetadataDict = new ConcurrentDictionary<string, PuppeteerMetadata>();
     }
@@ -23,6 +23,7 @@ public sealed class PuppeteerChromiumAccessible(ChromiumAccessibleContext contex
     {
         if (options is not PuppeteerLaunchOptions puppeteerLaunchOptions)
             throw new NotSupportedException(nameof(options));
+        puppeteerLaunchOptions.ExecutablePath = Metadata.Value.ExecutablePath;
         var browser = await PuppeteerSharp.Puppeteer.LaunchAsync(new PuppeteerSharp.LaunchOptions
         {
             ExecutablePath = puppeteerLaunchOptions.ExecutablePath,

@@ -2,22 +2,26 @@
 using Microsoft.Extensions.Logging;
 using Mortise.Accessibility.Abstractions;
 using Mortise.ChromeAccessibility.Windows;
-using Mortise.ChromiumAccessibility.Puppeteer;
+using Mortise.ChromiumAccessibility.Extensions;
+using Mortise.ChromiumAccessibility.Puppeteer.Configurations;
 using Mortise.ChromiumAccessibility.Puppeteer.Options;
 
 namespace Mortise.ChromiumAccessibility.PuppeteerTests;
 
 [TestClass]
-public class PuppeteerChromiumAccessibleTests
+public class PuppeteerAccessibleTests
 {
     private readonly IServiceProvider _serviceProvider;
 
-    public PuppeteerChromiumAccessibleTests()
+    public PuppeteerAccessibleTests()
     {
         _serviceProvider = new ServiceCollection()
             .AddLogging(loggingBuilder => loggingBuilder.SetMinimumLevel(LogLevel.Debug))
-            .AddSingleton<Accessible, PuppeteerChromiumAccessible>()
-            .AddSingleton<ChromiumAccessibleContext, ChromeAccessibleContext>()
+            .AddChromiumAccessible(option =>
+            {
+                option.AddPuppeteerAccessible();
+                option.Context = new ChromeAccessibleContext();
+            })
             .BuildServiceProvider();
     }
 
@@ -44,7 +48,7 @@ public class PuppeteerChromiumAccessibleTests
     {
         using (var scope = _serviceProvider.CreateScope())
         {
-            var accessible = scope.ServiceProvider.GetRequiredService<Accessible>();
+            var accessible = scope.ServiceProvider.GetRequiredService<ChromiumAccessible>();
             var process = await accessible.LaunchAsync(new PuppeteerLaunchOptions
             {
                 IgnoreHttpsErrors = true
