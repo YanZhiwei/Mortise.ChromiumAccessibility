@@ -1,5 +1,6 @@
 ﻿using System.Diagnostics;
 using Mortise.Accessibility.Abstractions;
+using Mortise.Accessibility.Abstractions.Options;
 
 namespace Mortise.ChromiumAccessibility;
 
@@ -20,17 +21,17 @@ public class ChromiumAccessible(ChromiumAccessibleContext context) : Accessible
         throw new NotImplementedException();
     }
 
-    public override Task<Process> LaunchAsync<T>(T options)
+    public override Task<Process?> LaunchAsync(LaunchOptions options, int timeoutSeconds = 30)
     {
         throw new NotImplementedException();
     }
 
-    public override Task<Process> AttachAsync<T>(T options)
+    public override Task<Process?> AttachAsync(AttachOptions options, int timeoutSeconds = 30)
     {
         throw new NotImplementedException();
     }
 
-    public override Task<bool> CloseAsync()
+    public override Task<bool> CloseAsync(CloseOptions options, int timeoutSeconds = 30)
     {
         throw new NotImplementedException();
     }

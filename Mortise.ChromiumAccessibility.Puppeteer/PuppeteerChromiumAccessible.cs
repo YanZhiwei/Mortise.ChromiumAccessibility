@@ -4,6 +4,7 @@ using Mortise.ChromiumAccessibility.Puppeteer.Extensions;
 using Mortise.ChromiumAccessibility.Puppeteer.Extensions.Models;
 using Mortise.ChromiumAccessibility.Puppeteer.Options;
 using PuppeteerSharp;
+using LaunchOptions = Mortise.Accessibility.Abstractions.Options.LaunchOptions;
 
 namespace Mortise.ChromiumAccessibility.Puppeteer;
 
@@ -17,11 +18,12 @@ public sealed class PuppeteerChromiumAccessible(ChromiumAccessibleContext contex
         PuppeteerMetadataDict = new ConcurrentDictionary<string, PuppeteerMetadata>();
     }
 
-    public override async Task<Process> LaunchAsync<T>(T options)
+
+    public override async Task<Process?> LaunchAsync(LaunchOptions options, int timeoutSeconds = 30)
     {
         if (options is not PuppeteerLaunchOptions puppeteerLaunchOptions)
             throw new NotSupportedException(nameof(options));
-        var browser = await PuppeteerSharp.Puppeteer.LaunchAsync(new LaunchOptions
+        var browser = await PuppeteerSharp.Puppeteer.LaunchAsync(new PuppeteerSharp.LaunchOptions
         {
             ExecutablePath = puppeteerLaunchOptions.ExecutablePath,
             Headless = puppeteerLaunchOptions.Headless,
