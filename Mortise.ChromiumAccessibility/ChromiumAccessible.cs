@@ -1,4 +1,6 @@
 ﻿using Mortise.Accessibility.Abstractions;
+using Mortise.BrowserAccessibility.Options;
+using Mortise.BrowserAccessibility;
 
 namespace Mortise.ChromiumAccessibility;
 
@@ -27,8 +29,16 @@ public class ChromiumAccessible : Accessible
         throw new NotImplementedException();
     }
 
+
     protected override string GenerateUniqueId()
     {
         throw new NotImplementedException();
+    }
+
+    public async Task<IBrowserAccessibleAction?> LaunchAsync(LaunchOptions options, int timeoutSeconds = 30)
+    {
+        if (string.IsNullOrEmpty(options.ExecutablePath))
+            options.ExecutablePath = _metadata.Value.ExecutablePath;
+        return await _accessibleAction.LaunchAsync(options, timeoutSeconds);
     }
 }

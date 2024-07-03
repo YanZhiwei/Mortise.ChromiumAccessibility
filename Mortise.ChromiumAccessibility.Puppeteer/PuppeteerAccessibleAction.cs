@@ -3,7 +3,7 @@ using Mortise.BrowserAccessibility;
 using Mortise.ChromiumAccessibility.Puppeteer.Extensions;
 using Mortise.ChromiumAccessibility.Puppeteer.Options;
 using PuppeteerSharp;
-using LaunchOptions = Mortise.ChromiumAccessibility.Options.LaunchOptions;
+using LaunchOptions = Mortise.BrowserAccessibility.Options.LaunchOptions;
 
 namespace Mortise.ChromiumAccessibility.Puppeteer;
 

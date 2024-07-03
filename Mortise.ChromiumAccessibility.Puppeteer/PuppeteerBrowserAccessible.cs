@@ -43,16 +43,6 @@ public sealed class PuppeteerBrowserAccessible : IBrowserAccessibleAction
         throw new NotImplementedException();
     }
 
-    public Task<IBrowserAccessibleAction?> LaunchAsync(LaunchOptions options, int timeoutSeconds = 30)
-    {
-        throw new NotImplementedException();
-    }
-
-    public async Task<IBrowserAccessibleAction?> LaunchAsync(LaunchOptions options, int timeoutSeconds = 30)
-    {
-        return await Task.FromResult<IBrowserAccessibleAction>(null);
-    }
-
 
     public override int GetHashCode()
     {

@@ -50,10 +50,10 @@ public class PuppeteerAccessibleTests
     {
         using (var scope = _serviceProvider.CreateScope())
         {
-            var accessible = scope.ServiceProvider.GetRequiredService<IBrowserAccessibleAction>();
-            if (accessible is PuppeteerBrowserAccessible browserAccessibleAction)
+            var accessible = scope.ServiceProvider.GetRequiredService<Accessible>();
+            if (accessible is ChromiumAccessible chromiumAccessible)
             {
-                var browserAccessible = await browserAccessibleAction.LaunchAsync(new PuppeteerLaunchOptions
+                var browserAccessible = await chromiumAccessible.LaunchAsync(new PuppeteerLaunchOptions
                 {
                     IgnoreHttpsErrors = true
                 });

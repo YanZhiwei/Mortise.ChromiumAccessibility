@@ -10,6 +10,4 @@ public interface IBrowserAccessibleAction
     public Task<IPageAccessibleAction> NewAsync(string url);
     public Task<IPageAccessibleAction> GetActiveAsync();
     public Task<bool> CloseAsync();
-
-    Task<IBrowserAccessibleAction?> LaunchAsync(LaunchOptions options, int timeoutSeconds = 30);
 }
