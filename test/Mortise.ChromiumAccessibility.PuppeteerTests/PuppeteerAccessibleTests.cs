@@ -1,10 +1,8 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Mortise.Accessibility.Abstractions;
-using Mortise.BrowserAccessibility;
 using Mortise.ChromeAccessibility.Windows;
 using Mortise.ChromiumAccessibility.Extensions;
-using Mortise.ChromiumAccessibility.Puppeteer;
 using Mortise.ChromiumAccessibility.Puppeteer.Configurations;
 using Mortise.ChromiumAccessibility.Puppeteer.Options;
 
@@ -58,7 +56,6 @@ public class PuppeteerAccessibleTests
                     IgnoreHttpsErrors = true
                 });
                 Assert.IsNotNull(browserAccessible);
-
             }
         }
     }
