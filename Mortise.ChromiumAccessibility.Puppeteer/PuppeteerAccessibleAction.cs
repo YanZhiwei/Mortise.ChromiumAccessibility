@@ -12,13 +12,13 @@ public sealed class PuppeteerAccessibleAction : IChromiumAccessibleAction
 {
     private readonly SupportedBrowser _browserType;
     private readonly IAccessibleContext _context;
-    private readonly Lazy<ChromiumAccessibleMetadata> _metadata;
+    private readonly Lazy<ChromiumAccessibleDescriptor> _metadata;
 
 
     public PuppeteerAccessibleAction(IAccessibleContext context)
     {
         _context = context ?? throw new ArgumentNullException(nameof(context));
-        _metadata = new Lazy<ChromiumAccessibleMetadata>(() => _context.GetMetadata());
+        _metadata = new Lazy<ChromiumAccessibleDescriptor>(() => _context.GetMetadata());
         _browserType = _metadata.Value.BrowserType;
     }
 

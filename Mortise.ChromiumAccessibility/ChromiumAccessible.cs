@@ -1,6 +1,6 @@
 ﻿using Mortise.Accessibility.Abstractions;
-using Mortise.BrowserAccessibility.Options;
 using Mortise.BrowserAccessibility;
+using Mortise.BrowserAccessibility.Options;
 
 namespace Mortise.ChromiumAccessibility;
 
@@ -9,15 +9,20 @@ public class ChromiumAccessible : Accessible
 {
     private readonly IChromiumAccessibleAction _accessibleAction;
     private readonly IAccessibleContext _context;
-    private Lazy<ChromiumAccessibleMetadata> _metadata;
+    private Lazy<ChromiumAccessibleDescriptor> _descriptor;
 
     public ChromiumAccessible(IAccessibleContext context, IChromiumAccessibleAction accessibleAction)
     {
         _context = context ?? throw new ArgumentNullException(nameof(context));
         _accessibleAction = accessibleAction ?? throw new ArgumentNullException(nameof(accessibleAction));
-        _metadata = new Lazy<ChromiumAccessibleMetadata>(() => _context.GetMetadata());
+        _descriptor = new Lazy<ChromiumAccessibleDescriptor>(() => _context.GetMetadata());
     }
 
+
+    protected IAccessibleContext GetContext()
+    {
+        return _context;
+    }
 
     public override void Record(object component)
     {
@@ -38,7 +43,7 @@ public class ChromiumAccessible : Accessible
     public async Task<IBrowserAccessibleAction?> LaunchAsync(LaunchOptions options, int timeoutSeconds = 30)
     {
         if (string.IsNullOrEmpty(options.ExecutablePath))
-            options.ExecutablePath = _metadata.Value.ExecutablePath;
+            options.ExecutablePath = _descriptor.Value.ExecutablePath;
         return await _accessibleAction.LaunchAsync(options, timeoutSeconds);
     }
 }

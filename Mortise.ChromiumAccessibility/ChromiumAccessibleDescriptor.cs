@@ -2,7 +2,7 @@
 
 namespace Mortise.ChromiumAccessibility;
 
-public class ChromiumAccessibleMetadata : IAccessibleMetadata
+public class ChromiumAccessibleDescriptor : IAccessibleDescriptor
 {
     public string ExecutablePath { get; set; }
 

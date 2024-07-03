@@ -33,7 +33,7 @@ namespace Mortise.EdgeAccessibility.Windows
             throw new NotImplementedException();
         }
 
-        public  ChromiumAccessibleMetadata GetMetadata()
+        public  ChromiumAccessibleDescriptor GetMetadata()
         {
             throw new NotImplementedException();
         }

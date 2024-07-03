@@ -10,7 +10,7 @@ public sealed class PuppeteerBrowserAccessible : IBrowserAccessibleAction
     private readonly IBrowser _browser;
     private readonly SupportedBrowser _browserType;
     private readonly IAccessibleContext _context;
-    private readonly Lazy<ChromiumAccessibleMetadata> _metadata;
+    private readonly Lazy<ChromiumAccessibleDescriptor> _metadata;
 
     public PuppeteerBrowserAccessible(IBrowser browser)
     {

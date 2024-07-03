@@ -45,9 +45,9 @@ public sealed class ChromeAccessibleContext : IAccessibleContext
         throw new NotImplementedException();
     }
 
-    public ChromiumAccessibleMetadata GetMetadata()
+    public ChromiumAccessibleDescriptor GetMetadata()
     {
-        var metadata = new ChromiumAccessibleMetadata
+        var metadata = new ChromiumAccessibleDescriptor
         {
             SupportedProcessNames = ["chrome"],
             IdentityString = "chrome",

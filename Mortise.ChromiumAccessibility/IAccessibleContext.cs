@@ -23,5 +23,5 @@ public interface IAccessibleContext
 
     public void SetMinimize();
 
-    public ChromiumAccessibleMetadata GetMetadata();
+    public ChromiumAccessibleDescriptor GetMetadata();
 }
