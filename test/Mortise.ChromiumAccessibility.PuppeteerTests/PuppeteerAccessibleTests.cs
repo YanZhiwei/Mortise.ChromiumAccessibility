@@ -19,7 +19,7 @@ public class PuppeteerAccessibleTests
             .AddLogging(loggingBuilder => loggingBuilder.SetMinimumLevel(LogLevel.Debug))
             .AddChromiumAccessible(option =>
             {
-                option.AddPuppeteerAccessible();
+                option.UsePuppeteerAccessible();
                 option.Context = new ChromeAccessibleContext();
             })
             .BuildServiceProvider();

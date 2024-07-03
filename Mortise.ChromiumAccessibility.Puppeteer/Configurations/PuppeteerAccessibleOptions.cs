@@ -5,7 +5,7 @@ namespace Mortise.ChromiumAccessibility.Puppeteer.Configurations;
 
 public static class PuppeteerAccessibleOptions
 {
-    public static ChromiumAccessibleOptions AddPuppeteerAccessible(this ChromiumAccessibleOptions options)
+    public static ChromiumAccessibleOptions UsePuppeteerAccessible(this ChromiumAccessibleOptions options)
     {
         if (options == null)
             throw new ArgumentNullException(nameof(options));

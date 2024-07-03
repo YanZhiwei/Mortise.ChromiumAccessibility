@@ -28,9 +28,11 @@ public sealed class PuppeteerBrowserAccessible : IBrowserAccessibleAction
         return pages?.Select(p => new PuppeteerPageAccessible(_browser, p))?.ToArray();
     }
 
-    public Task<IPageAccessibleAction> NewAsync(string url)
+    public async Task<IPageAccessibleAction> NewAsync(string url)
     {
-        throw new NotImplementedException();
+        var page = await _browser.NewPageAsync();
+        await page.GoToAsync(url);
+        return new PuppeteerPageAccessible(_browser, page);
     }
 
     public Task<IPageAccessibleAction> GetActiveAsync()

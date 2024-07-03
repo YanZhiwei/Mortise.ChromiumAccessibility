@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using Mortise.Accessibility.Abstractions;
 using Mortise.BrowserAccessibility;
 using Mortise.ChromiumAccessibility.Configurations;
 
@@ -11,6 +12,7 @@ internal class PuppeteerAccessibleOptionsExtension(ChromiumAccessibleOptions opt
 
     public void AddAccessible(IServiceCollection services)
     {
+        services.AddSingleton<AccessibleDetector, PuppeteerAccessibleDetector>();
         services.AddSingleton<IChromiumAccessibleAction, PuppeteerAccessibleAction>();
         services.AddSingleton<IBrowserAccessibleAction, PuppeteerBrowserAccessible>();
         services.AddSingleton<IPageAccessibleAction, PuppeteerPageAccessible>();

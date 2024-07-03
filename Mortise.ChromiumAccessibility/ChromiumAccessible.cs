@@ -11,18 +11,15 @@ public class ChromiumAccessible : Accessible
     private readonly IAccessibleContext _context;
     private Lazy<ChromiumAccessibleDescriptor> _descriptor;
 
-    public ChromiumAccessible(IAccessibleContext context, IChromiumAccessibleAction accessibleAction)
+    public ChromiumAccessible(IAccessibleContext context, IChromiumAccessibleAction accessibleAction,
+        AccessibleDetector detector)
     {
         _context = context ?? throw new ArgumentNullException(nameof(context));
         _accessibleAction = accessibleAction ?? throw new ArgumentNullException(nameof(accessibleAction));
+        Detector = detector ?? throw new ArgumentNullException(nameof(detector));
         _descriptor = new Lazy<ChromiumAccessibleDescriptor>(() => _context.GetMetadata());
     }
 
-
-    protected IAccessibleContext GetContext()
-    {
-        return _context;
-    }
 
     public override void Record(object component)
     {
