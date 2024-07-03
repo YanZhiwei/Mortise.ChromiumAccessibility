@@ -1,4 +1,4 @@
-﻿namespace Mortise.ChromiumAccessibility.Options;
+﻿namespace Mortise.BrowserAccessibility.Options;
 
 public class LaunchOptions
 {

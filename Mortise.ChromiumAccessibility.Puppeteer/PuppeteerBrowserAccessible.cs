@@ -1,12 +1,16 @@
 ﻿using System.Diagnostics;
+using Mortise.BrowserAccessibility;
 using Mortise.ChromiumAccessibility.Puppeteer.Extensions;
 using PuppeteerSharp;
 
 namespace Mortise.ChromiumAccessibility.Puppeteer;
 
-public sealed class PuppeteerBrowserAccessible : IBrowserAccessible
+public sealed class PuppeteerBrowserAccessible : IBrowserAccessibleAction
 {
     private readonly IBrowser _browser;
+    private readonly SupportedBrowser _browserType;
+    private readonly IAccessibleContext _context;
+    private readonly Lazy<ChromiumAccessibleMetadata> _metadata;
 
     public PuppeteerBrowserAccessible(IBrowser browser)
     {
@@ -17,19 +21,19 @@ public sealed class PuppeteerBrowserAccessible : IBrowserAccessible
     public Process Process { get; }
     public string UniqueId => _browser?.GetKeyId();
 
-    public async Task<IPageAccessible[]?> GetAllAsync()
+    public async Task<IPageAccessibleAction[]?> GetAllAsync()
     {
         var pages = await _browser.PagesAsync().ConfigureAwait(false);
 
         return pages?.Select(p => new PuppeteerPageAccessible(_browser, p))?.ToArray();
     }
 
-    public Task<IPageAccessible> NewAsync(string url)
+    public Task<IPageAccessibleAction> NewAsync(string url)
     {
         throw new NotImplementedException();
     }
 
-    public Task<IPageAccessible> GetActiveAsync()
+    public Task<IPageAccessibleAction> GetActiveAsync()
     {
         throw new NotImplementedException();
     }
@@ -38,6 +42,17 @@ public sealed class PuppeteerBrowserAccessible : IBrowserAccessible
     {
         throw new NotImplementedException();
     }
+
+    public Task<IBrowserAccessibleAction?> LaunchAsync(LaunchOptions options, int timeoutSeconds = 30)
+    {
+        throw new NotImplementedException();
+    }
+
+    public async Task<IBrowserAccessibleAction?> LaunchAsync(LaunchOptions options, int timeoutSeconds = 30)
+    {
+        return await Task.FromResult<IBrowserAccessibleAction>(null);
+    }
+
 
     public override int GetHashCode()
     {

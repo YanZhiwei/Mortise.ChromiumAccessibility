@@ -1,6 +1,6 @@
-﻿namespace Mortise.ChromiumAccessibility;
+﻿namespace Mortise.BrowserAccessibility;
 
-public interface IPageAccessible
+public interface IPageAccessibleAction
 {
     public bool IsActive { get; }
 

@@ -1,4 +1,4 @@
-﻿using Mortise.ChromiumAccessibility.Options;
+﻿using Mortise.BrowserAccessibility.Options;
 
 namespace Mortise.ChromiumAccessibility.Puppeteer.Options;
 

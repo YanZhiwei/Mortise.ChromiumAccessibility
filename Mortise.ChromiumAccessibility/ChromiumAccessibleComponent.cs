@@ -2,7 +2,7 @@
 
 namespace Mortise.ChromiumAccessibility;
 
-public class ChromiumAccessibleComponent : AccessibleComponent, Accessibility.Abstractions.IAccessibleAction
+public class ChromiumAccessibleComponent : AccessibleComponent, IAccessibleAction
 {
     public void Click()
     {

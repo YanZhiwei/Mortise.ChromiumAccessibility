@@ -1,8 +1,10 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Mortise.Accessibility.Abstractions;
+using Mortise.BrowserAccessibility;
 using Mortise.ChromeAccessibility.Windows;
 using Mortise.ChromiumAccessibility.Extensions;
+using Mortise.ChromiumAccessibility.Puppeteer;
 using Mortise.ChromiumAccessibility.Puppeteer.Configurations;
 using Mortise.ChromiumAccessibility.Puppeteer.Options;
 
@@ -48,10 +50,10 @@ public class PuppeteerAccessibleTests
     {
         using (var scope = _serviceProvider.CreateScope())
         {
-            var accessible = scope.ServiceProvider.GetRequiredService<Accessible>();
-            if (accessible is ChromiumAccessible chromiumAccessible)
+            var accessible = scope.ServiceProvider.GetRequiredService<IBrowserAccessibleAction>();
+            if (accessible is PuppeteerBrowserAccessible browserAccessibleAction)
             {
-                var browserAccessible = await chromiumAccessible.LaunchAsync(new PuppeteerLaunchOptions
+                var browserAccessible = await browserAccessibleAction.LaunchAsync(new PuppeteerLaunchOptions
                 {
                     IgnoreHttpsErrors = true
                 });

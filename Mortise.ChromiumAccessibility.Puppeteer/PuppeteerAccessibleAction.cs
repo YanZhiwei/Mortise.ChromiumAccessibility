@@ -1,4 +1,5 @@
 ﻿using System.Collections.Concurrent;
+using Mortise.BrowserAccessibility;
 using Mortise.ChromiumAccessibility.Puppeteer.Extensions;
 using Mortise.ChromiumAccessibility.Puppeteer.Options;
 using PuppeteerSharp;
@@ -7,23 +8,23 @@ using LaunchOptions = Mortise.ChromiumAccessibility.Options.LaunchOptions;
 namespace Mortise.ChromiumAccessibility.Puppeteer;
 
 [Serializable]
-public sealed class PuppeteerAccessibleAction : IAccessibleAction
+public sealed class PuppeteerAccessibleAction : IChromiumAccessibleAction
 {
     private readonly SupportedBrowser _browserType;
     private readonly IAccessibleContext _context;
     private readonly Lazy<ChromiumAccessibleMetadata> _metadata;
 
 
-    private PuppeteerAccessibleAction(IAccessibleContext context)
+    public PuppeteerAccessibleAction(IAccessibleContext context)
     {
         _context = context ?? throw new ArgumentNullException(nameof(context));
         _metadata = new Lazy<ChromiumAccessibleMetadata>(() => _context.GetMetadata());
         _browserType = _metadata.Value.BrowserType;
     }
 
-    public ConcurrentDictionary<SupportedBrowser, List<IBrowserAccessible>> BrowserAccessible { get; } = new();
+    public ConcurrentDictionary<SupportedBrowser, List<IBrowserAccessibleAction>> BrowserAccessible { get; } = new();
 
-    public async Task<IBrowserAccessible?> LaunchAsync(LaunchOptions options, int timeoutSeconds = 30)
+    public async Task<IBrowserAccessibleAction?> LaunchAsync(LaunchOptions options, int timeoutSeconds = 30)
     {
         if (options is not PuppeteerLaunchOptions puppeteerLaunchOptions)
             throw new NotSupportedException(nameof(options));

@@ -1,8 +1,9 @@
-﻿using PuppeteerSharp;
+﻿using Mortise.BrowserAccessibility;
+using PuppeteerSharp;
 
 namespace Mortise.ChromiumAccessibility.Puppeteer;
 
-public sealed class PuppeteerPageAccessible(IBrowser browser, IPage page) : IPageAccessible
+public sealed class PuppeteerPageAccessible(IBrowser browser, IPage page) : IPageAccessibleAction
 {
     private readonly IBrowser _browser = browser ?? throw new ArgumentNullException(nameof(browser));
     private readonly IPage _page = page ?? throw new ArgumentNullException(nameof(page));
