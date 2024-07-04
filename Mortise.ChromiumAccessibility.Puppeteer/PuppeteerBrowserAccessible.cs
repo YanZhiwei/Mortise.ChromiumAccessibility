@@ -10,7 +10,7 @@ public sealed class PuppeteerBrowserAccessible : IBrowserAccessibleAction
     private readonly IBrowser _browser;
     private readonly SupportedBrowser _browserType;
     private readonly IAccessibleContext _context;
-    private readonly Lazy<ChromiumAccessibleDescriptor> _metadata;
+    private readonly Lazy<ChromiumAccessibleDescriptor> _descriptor;
 
     public PuppeteerBrowserAccessible(IBrowser browser)
     {
@@ -18,31 +18,58 @@ public sealed class PuppeteerBrowserAccessible : IBrowserAccessibleAction
         Process = _browser.Process;
     }
 
+    public bool IsConnected => _browser?.IsConnected ?? false;
     public Process Process { get; }
-    public string UniqueId => _browser?.GetKeyId();
+    public string UniqueId => _browser?.GetKeyId() ?? string.Empty;
 
-    public async Task<IPageAccessibleAction[]?> GetAllAsync()
+    public async Task<IPageAccessibleAction[]?> GetPagesAsync()
     {
         var pages = await _browser.PagesAsync().ConfigureAwait(false);
 
+        // ReSharper disable once CoVariantArrayConversion
         return pages?.Select(p => new PuppeteerPageAccessible(_browser, p))?.ToArray();
     }
 
-    public async Task<IPageAccessibleAction> NewAsync(string url)
+    public async Task<IPageAccessibleAction> NewPageAsync()
     {
         var page = await _browser.NewPageAsync();
-        await page.GoToAsync(url);
         return new PuppeteerPageAccessible(_browser, page);
     }
 
-    public Task<IPageAccessibleAction> GetActiveAsync()
+    public async Task<IPageAccessibleAction> GetActivePageAsync()
     {
         throw new NotImplementedException();
     }
 
-    public Task<bool> CloseAsync()
+    public async Task<IPageAccessibleAction[]?> GetPagesByTitleAsync(string title)
+    {
+        var existPages = await GetPagesAsync();
+        if (!(existPages?.Any() ?? false)) return null;
+        var pageTitleTask = existPages.Select(async p =>
+        {
+            var pageTitle = await p.GetTitleAsync();
+            return new
+            {
+                title = pageTitle,
+                page = p
+            };
+        }).ToList();
+        var pageTitles = await Task.WhenAll(pageTitleTask);
+        return pageTitles
+            .Where(p => !string.IsNullOrWhiteSpace(p.title) &&
+                        (p.title.Contains(title, StringComparison.OrdinalIgnoreCase) ||
+                         title.Contains(p.title, StringComparison.OrdinalIgnoreCase)))
+            .Select(p => p.page).ToArray();
+    }
+
+    public Task<IPageAccessibleAction[]?> GetPagesByUrlAsync(string url)
     {
         throw new NotImplementedException();
+    }
+
+    public async Task CloseAsync()
+    {
+        await _browser.CloseAsync();
     }
 
 

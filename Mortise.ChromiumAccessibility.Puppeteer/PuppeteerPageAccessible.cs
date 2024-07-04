@@ -7,35 +7,45 @@ public sealed class PuppeteerPageAccessible(IBrowser browser, IPage page) : IPag
 {
     private readonly IBrowser _browser = browser ?? throw new ArgumentNullException(nameof(browser));
     private readonly IPage _page = page ?? throw new ArgumentNullException(nameof(page));
-
     public bool IsActive { get; }
     public bool IsReady { get; }
-    public string Title { get; }
     public string Url => _page.Url;
 
-    public Task<bool> SetActivateAsync(bool bringWindowToFront = false)
+    public async Task<string> GetTitleAsync()
     {
-        throw new NotImplementedException();
+        return await _page.GetTitleAsync();
     }
 
-    public Task<bool> CloseAsync()
+    public async Task SetActivateAsync()
     {
-        throw new NotImplementedException();
+        await _page.BringToFrontAsync();
     }
 
-    public Task<bool> GoBackAsync()
+    public async Task GotoAsync(string url)
     {
-        throw new NotImplementedException();
+        await _page.GoToAsync(url);
     }
 
-    public Task<bool> GoForwardAsync()
+    public async Task CloseAsync()
     {
-        throw new NotImplementedException();
+        await _page.CloseAsync();
+    }
+
+    public async Task<bool> GoBackAsync()
+    {
+        var result = await _page.GoBackAsync();
+        return result?.Ok ?? false;
+    }
+
+    public async Task<bool> GoForwardAsync()
+    {
+        var result = await _page.GoForwardAsync();
+        return result?.Ok ?? false;
     }
 
     public async Task<bool> ReloadAsync()
     {
-        var reloadResult = await _page.ReloadAsync();
-        return reloadResult.Ok;
+        var result = await _page.ReloadAsync();
+        return result?.Ok ?? false;
     }
 }

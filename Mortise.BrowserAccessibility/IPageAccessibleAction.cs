@@ -6,13 +6,15 @@ public interface IPageAccessibleAction
 
     public bool IsReady { get; }
 
-    public string Title { get; }
-
     public string Url { get; }
 
-    public Task<bool> SetActivateAsync(bool bringWindowToFront = false);
+    public Task<string> GetTitleAsync();
 
-    public Task<bool> CloseAsync();
+    public Task SetActivateAsync();
+
+    public Task GotoAsync(string url);
+
+    public Task CloseAsync();
 
     public Task<bool> GoBackAsync();
 

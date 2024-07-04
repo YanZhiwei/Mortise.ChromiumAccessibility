@@ -3,7 +3,6 @@
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
   </PropertyGroup>
 
   <ItemGroup>
@@ -16,6 +15,7 @@
 	  <PackageReference Include="Microsoft.Extensions.Options" Version="8.0.2" />
 	  <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="8.0.0" />
 	  <PackageReference Include="PuppeteerSharp" Version="18.0.2" />
+	  <PackageReference Include="System.Linq.Async" Version="6.0.1" />
 	  <ProjectReference Include="..\Mortise.ChromiumAccessibility.Puppeteer.Extensions\Mortise.ChromiumAccessibility.Puppeteer.Extensions.csproj" />
 	  <ProjectReference Include="..\Mortise.ChromiumAccessibility\Mortise.ChromiumAccessibility.csproj" />
   </ItemGroup>

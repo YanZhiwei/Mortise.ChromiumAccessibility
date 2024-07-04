@@ -43,4 +43,26 @@ public class ChromiumAccessible : Accessible
             options.ExecutablePath = _descriptor.Value.ExecutablePath;
         return await _accessibleAction.LaunchAsync(options, timeoutSeconds);
     }
+
+    public async Task<IPageAccessibleAction[]?> GetPagesByTitleAsync(string title)
+    {
+        var browsers = _accessibleAction.BrowserAccessible.SelectMany(c => c.Value).ToArray();
+        if (browsers?.Any() ?? false)
+        {
+            var pages = new List<IPageAccessibleAction>();
+            foreach (var browser in browsers)
+            {
+                if (browser.IsConnected == false) continue;
+                var pagesByBrowser = await browser.GetPagesAsync();
+                if (pagesByBrowser != null)
+                    pages.AddRange(pagesByBrowser);
+            }
+
+            return await pages.ToAsyncEnumerable()
+                .WhereAwait(async c => (await c.GetTitleAsync())?.Equals(title) ?? false)
+                .ToArrayAsync();
+        }
+
+        return null;
+    }
 }

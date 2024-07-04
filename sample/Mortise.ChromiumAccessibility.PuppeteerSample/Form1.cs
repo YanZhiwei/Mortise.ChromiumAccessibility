@@ -1,7 +1,6 @@
 using Mortise.Accessibility.Abstractions;
 using Mortise.BrowserAccessibility;
 using Mortise.ChromiumAccessibility.Puppeteer.Options;
-using PuppeteerSharp;
 using Tenon.Infra.Windows.Form.Common;
 using Point = System.Drawing.Point;
 
@@ -26,15 +25,12 @@ public partial class Form1 : Form
         else
             throw new NotSupportedException(nameof(accessible));
         InitializeComponent();
-        //_chromeAccessibility = new ChromeAccessibility();
-        //_chromeAccessibility.Detect();
-
-        _elecFromPoints.Add("http://www.baidu.com", new Point()
+        _elecFromPoints.Add("http://www.baidu.com", new Point
         {
             Y = 335,
             X = 1200
         });
-        _elecFromPoints.Add("https://seleniumbase.io/w3schools/iframes", new Point()
+        _elecFromPoints.Add("https://seleniumbase.io/w3schools/iframes", new Point
         {
             Y = 191,
             X = 1425
@@ -44,15 +40,7 @@ public partial class Form1 : Form
 
     private async void button1_Click(object sender, EventArgs e)
     {
-        //_browser = _accessible.LaunchAsync(
-        //    new LaunchOptions
-        //    {
-        //        Headless = false,
-        //        ExecutablePath = _chromeAccessibility.InstallPath,
-        //        DefaultViewport = null
-        //    }).ConfigureAwait(false).GetAwaiter().GetResult();
-        //_page = _browser.NewPageAsync().ConfigureAwait(false).GetAwaiter().GetResult();
-        _browser = await _accessible.LaunchAsync(new PuppeteerLaunchOptions()
+        _browser = await _accessible.LaunchAsync(new PuppeteerLaunchOptions
         {
             IgnoreHttpsErrors = true
         });
@@ -62,10 +50,10 @@ public partial class Form1 : Form
             return;
         }
 
-        _page = await _browser.NewAsync("https://www.baidu.com");
-        //var result = _page.GoToAsync("https://www.baidu.com").ConfigureAwait(false).GetAwaiter().GetResult();
-        //AddLog(
-        //    $"GoToAsync Result: {result},title:{_page.GetTitleAsync().ConfigureAwait(false).GetAwaiter().GetResult()}");
+        _page = await _browser.NewPageAsync();
+        await _page.GotoAsync("https://www.baidu.com");
+        var pageTitle = await _page.GetTitleAsync();
+        AddLog($"GoToAsync title:{pageTitle}");
     }
 
     private void AddLog(string message)
@@ -73,9 +61,9 @@ public partial class Form1 : Form
         listBox1.UIBeginThread(ls => ls.AddItemSelected($"{DateTime.Now:HH:mm:ss} {message}"));
     }
 
-    private void button2_Click(object sender, EventArgs e)
+    private async void button2_Click(object sender, EventArgs e)
     {
-        _browser.CloseAsync().ConfigureAwait(false).GetAwaiter().GetResult();
+        await _browser.CloseAsync();
     }
 
     private void button3_Click(object sender, EventArgs e)
@@ -118,16 +106,15 @@ public partial class Form1 : Form
         //_page.BringToFrontAsync().GetAwaiter().GetResult();
     }
 
-    private void button8_Click(object sender, EventArgs e)
+    private async void button8_Click(object sender, EventArgs e)
     {
-        //var pages = _browser.GetPagesByTitleAsync("google").GetAwaiter().GetResult();
-        //if (pages?.Any() ?? false)
-        //{
-        //    foreach (var page in pages)
-        //    {
-        //        AddLog($"search page title:{page.GetTitleAsync().ConfigureAwait(false).GetAwaiter().GetResult()}");
-        //    }
-        //}
+        var pages = await _browser.GetPagesByTitleAsync("google");
+        if (pages?.Any() ?? false)
+            foreach (var page in pages)
+            {
+                var title = await page.GetTitleAsync();
+                AddLog($"search page title:{title}");
+            }
     }
 
     private void button9_Click(object sender, EventArgs e)

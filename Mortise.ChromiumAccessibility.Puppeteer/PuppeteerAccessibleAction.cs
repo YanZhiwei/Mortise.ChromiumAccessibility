@@ -33,7 +33,9 @@ public sealed class PuppeteerAccessibleAction : IChromiumAccessibleAction
             ExecutablePath = puppeteerLaunchOptions.ExecutablePath,
             Headless = puppeteerLaunchOptions.Headless,
             IgnoreHTTPSErrors = puppeteerLaunchOptions.IgnoreHttpsErrors,
-            Timeout = (int)TimeSpan.FromSeconds(timeoutSeconds).TotalMilliseconds
+            Timeout = (int)TimeSpan.FromSeconds(timeoutSeconds).TotalMilliseconds,
+            DefaultViewport = null,
+            Args = ["--start-maximized"]
         }).ConfigureAwait(false);
         var puppeteerBrowser = new PuppeteerBrowserAccessible(browser);
         browser.Closed += Browser_Closed;
