@@ -5,7 +5,7 @@ namespace Mortise.ChromiumAccessibility.Puppeteer.Extensions;
 
 public static class PageExtension
 {
-    public static string GetPageId(this Page page)
+    public static string GetId(this IPage page)
     {
         CheckPage(page);
         return page.MainFrame.Id;

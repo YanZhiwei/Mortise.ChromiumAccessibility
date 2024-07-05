@@ -1,51 +1,77 @@
 ﻿using Mortise.BrowserAccessibility;
+using Mortise.BrowserAccessibility.Options;
+using Mortise.ChromiumAccessibility.Puppeteer.Actions;
+using Mortise.ChromiumAccessibility.Puppeteer.Extensions;
 using PuppeteerSharp;
+using Tenon.Mapper.Abstractions;
+using Tenon.Serialization.Abstractions;
 
 namespace Mortise.ChromiumAccessibility.Puppeteer;
 
-public sealed class PuppeteerPageAccessible(IBrowser browser, IPage page) : IPageAccessibleAction
+public sealed class PuppeteerPageAccessible(IBrowser browser, IPage page, IObjectMapper mapper, ISerializer serializer)
+    : IPageAccessibleAction
 {
-    private readonly IBrowser _browser = browser ?? throw new ArgumentNullException(nameof(browser));
-    private readonly IPage _page = page ?? throw new ArgumentNullException(nameof(page));
+    private readonly IObjectMapper _mapper = mapper ?? throw new ArgumentNullException(nameof(mapper));
+    private readonly ISerializer _serializer = serializer ?? throw new ArgumentNullException(nameof(serializer));
+    internal readonly IBrowser NativeBrowser = browser ?? throw new ArgumentNullException(nameof(browser));
+    internal readonly IPage NativePage = page ?? throw new ArgumentNullException(nameof(page));
     public bool IsActive { get; }
     public bool IsReady { get; }
-    public string Url => _page.Url;
+    public string Url => NativePage.Url;
+    public string UniqueId => page.GetId();
 
     public async Task<string> GetTitleAsync()
     {
-        return await _page.GetTitleAsync();
+        return await NativePage.GetTitleAsync();
     }
 
     public async Task SetActivateAsync()
     {
-        await _page.BringToFrontAsync();
+        await NativePage.BringToFrontAsync();
     }
 
     public async Task GotoAsync(string url)
     {
-        await _page.GoToAsync(url);
+        await NativePage.GoToAsync(url);
     }
 
     public async Task CloseAsync()
     {
-        await _page.CloseAsync();
+        await NativePage.CloseAsync();
     }
 
     public async Task<bool> GoBackAsync()
     {
-        var result = await _page.GoBackAsync();
+        var result = await NativePage.GoBackAsync();
         return result?.Ok ?? false;
     }
 
     public async Task<bool> GoForwardAsync()
     {
-        var result = await _page.GoForwardAsync();
+        var result = await NativePage.GoForwardAsync();
         return result?.Ok ?? false;
     }
 
     public async Task<bool> ReloadAsync()
     {
-        var result = await _page.ReloadAsync();
+        var result = await NativePage.ReloadAsync();
         return result?.Ok ?? false;
+    }
+
+    public async Task<bool> InjectScriptAsync(InjectScriptOptions options)
+    {
+        var dtoOptions = _mapper.Map<AddTagOptions>(options);
+        return await NativePage.InjectScriptTagAsync(dtoOptions);
+    }
+
+    public async Task<bool> Ping()
+    {
+        var request = new PingRequest(this);
+        await request.ExecuteAsync(new JsFunction
+        {
+            Name = "pingTab",
+            Parameter = "hello world"
+        });
+        return request.Result == "hello world";
     }
 }

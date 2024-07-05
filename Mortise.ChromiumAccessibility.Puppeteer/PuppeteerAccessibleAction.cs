@@ -3,6 +3,8 @@ using Mortise.BrowserAccessibility;
 using Mortise.ChromiumAccessibility.Puppeteer.Extensions;
 using Mortise.ChromiumAccessibility.Puppeteer.Options;
 using PuppeteerSharp;
+using Tenon.Mapper.Abstractions;
+using Tenon.Serialization.Abstractions;
 using LaunchOptions = Mortise.BrowserAccessibility.Options.LaunchOptions;
 
 namespace Mortise.ChromiumAccessibility.Puppeteer;
@@ -12,12 +14,15 @@ public sealed class PuppeteerAccessibleAction : IChromiumAccessibleAction
 {
     private readonly SupportedBrowser _browserType;
     private readonly IAccessibleContext _context;
+    private readonly IObjectMapper _mapper;
     private readonly Lazy<ChromiumAccessibleDescriptor> _metadata;
+    private readonly ISerializer _serializer;
 
-
-    public PuppeteerAccessibleAction(IAccessibleContext context)
+    public PuppeteerAccessibleAction(IAccessibleContext context, IObjectMapper mapper, ISerializer serializer)
     {
         _context = context ?? throw new ArgumentNullException(nameof(context));
+        _mapper = mapper;
+        _serializer = serializer;
         _metadata = new Lazy<ChromiumAccessibleDescriptor>(() => _context.GetMetadata());
         _browserType = _metadata.Value.BrowserType;
     }
@@ -37,7 +42,7 @@ public sealed class PuppeteerAccessibleAction : IChromiumAccessibleAction
             DefaultViewport = null,
             Args = ["--start-maximized"]
         }).ConfigureAwait(false);
-        var puppeteerBrowser = new PuppeteerBrowserAccessible(browser);
+        var puppeteerBrowser = new PuppeteerBrowserAccessible(browser, _mapper,_serializer);
         browser.Closed += Browser_Closed;
         BrowserAccessible.AddOrUpdate(_browserType, [puppeteerBrowser], (key, oldValue) =>
         {

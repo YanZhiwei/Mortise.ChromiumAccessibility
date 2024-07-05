@@ -2,6 +2,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Mortise.ChromeAccessibility.Windows;
 using Mortise.ChromiumAccessibility.Extensions;
 using Mortise.ChromiumAccessibility.Puppeteer.Configurations;
+using Tenon.Serialization.Json.Extensions;
 
 namespace Mortise.ChromiumAccessibility.PuppeteerSample;
 
@@ -29,6 +30,7 @@ internal static class Program
     private static void ConfigureServices(ServiceCollection services)
     {
         services.AddScoped<Form1>();
+        services.AddSystemTextJsonSerializer();
         services.AddChromiumAccessible(option =>
         {
             option.UsePuppeteerAccessible();

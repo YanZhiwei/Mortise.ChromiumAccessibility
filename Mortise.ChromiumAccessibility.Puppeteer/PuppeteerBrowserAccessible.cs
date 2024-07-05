@@ -1,20 +1,27 @@
 ﻿using System.Diagnostics;
+using AutoMapper;
 using Mortise.BrowserAccessibility;
 using Mortise.ChromiumAccessibility.Puppeteer.Extensions;
 using PuppeteerSharp;
+using Tenon.Mapper.Abstractions;
+using Tenon.Serialization.Abstractions;
 
 namespace Mortise.ChromiumAccessibility.Puppeteer;
 
 public sealed class PuppeteerBrowserAccessible : IBrowserAccessibleAction
 {
     private readonly IBrowser _browser;
+    private readonly IObjectMapper _mapper;
+    private readonly ISerializer _serializer;
     private readonly SupportedBrowser _browserType;
     private readonly IAccessibleContext _context;
     private readonly Lazy<ChromiumAccessibleDescriptor> _descriptor;
 
-    public PuppeteerBrowserAccessible(IBrowser browser)
+    public PuppeteerBrowserAccessible(IBrowser browser, IObjectMapper mapper, ISerializer serializer)
     {
         _browser = browser ?? throw new ArgumentNullException(nameof(browser));
+        _mapper = mapper;
+        _serializer = serializer;
         Process = _browser.Process;
     }
 
@@ -27,13 +34,13 @@ public sealed class PuppeteerBrowserAccessible : IBrowserAccessibleAction
         var pages = await _browser.PagesAsync().ConfigureAwait(false);
 
         // ReSharper disable once CoVariantArrayConversion
-        return pages?.Select(p => new PuppeteerPageAccessible(_browser, p))?.ToArray();
+        return pages?.Select(p => new PuppeteerPageAccessible(_browser, p, _mapper, _serializer))?.ToArray();
     }
 
     public async Task<IPageAccessibleAction> NewPageAsync()
     {
         var page = await _browser.NewPageAsync();
-        return new PuppeteerPageAccessible(_browser, page);
+        return new PuppeteerPageAccessible(_browser, page, _mapper, _serializer);
     }
 
     public async Task<IPageAccessibleAction> GetActivePageAsync()

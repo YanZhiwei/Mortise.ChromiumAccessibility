@@ -31,7 +31,6 @@ public class ChromiumAccessible : Accessible
         throw new NotImplementedException();
     }
 
-
     protected override string GenerateUniqueId()
     {
         throw new NotImplementedException();

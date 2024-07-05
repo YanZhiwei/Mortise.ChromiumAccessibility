@@ -1,18 +1,45 @@
 ﻿namespace Mortise.BrowserAccessibility;
 
-public abstract class Request<TResponse>
-    : IRequest
-    where TResponse : IResponse
-
+public abstract class Request<TRes>
 {
-    public IResponse Response { get; }
-    public string Id { get; }
-    public bool IsNavigationRequest { get; }
-    public IRequest[] RedirectChain { get; }
-    public string FailureText { get; }
+    public Response<TRes> Response { get; private set; }
 
-    public Task BeforeRequestingAsync()
+    public TRes Result => Response.Result;
+
+    protected virtual async Task OnBeforeRequestAsync()
     {
-        throw new NotImplementedException();
+        await Task.CompletedTask;
+    }
+
+    protected abstract Task<Response<TRes>> EvaluateAsync(IFunction function);
+
+    protected abstract Task<Response<TRes>> ContinueEvaluateAsync(IFrame iframe);
+
+    public async Task ExecuteAsync(IFunction function)
+    {
+        await OnBeforeRequestAsync();
+        var response = await EvaluateAsync(function);
+        if (response.Ok)
+        {
+            Response = response;
+            return;
+        }
+        await OnContinueExecuteRequestAsync(response);
+    }
+
+    private async Task OnContinueExecuteRequestAsync(Response<TRes> response)
+    {
+        var iframes = response.Frame.ChildFrames;
+        foreach (var iframe in iframes)
+        {
+            var iframeResponse = await ContinueEvaluateAsync(iframe);
+            if (iframeResponse.Ok)
+            {
+                Response = iframeResponse;
+                break;
+            }
+
+            await OnContinueExecuteRequestAsync(iframeResponse);
+        }
     }
 }

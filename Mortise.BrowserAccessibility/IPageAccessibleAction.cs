@@ -1,4 +1,6 @@
-﻿namespace Mortise.BrowserAccessibility;
+﻿using Mortise.BrowserAccessibility.Options;
+
+namespace Mortise.BrowserAccessibility;
 
 public interface IPageAccessibleAction
 {
@@ -7,6 +9,8 @@ public interface IPageAccessibleAction
     public bool IsReady { get; }
 
     public string Url { get; }
+
+    public string UniqueId { get; }
 
     public Task<string> GetTitleAsync();
 
@@ -21,4 +25,8 @@ public interface IPageAccessibleAction
     public Task<bool> GoForwardAsync();
 
     public Task<bool> ReloadAsync();
+
+    public Task<bool> InjectScriptAsync(InjectScriptOptions options);
+
+    public Task<bool> Ping();
 }

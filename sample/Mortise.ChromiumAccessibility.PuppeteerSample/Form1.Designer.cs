@@ -38,6 +38,7 @@
             button2 = new Button();
             button1 = new Button();
             tabPage2 = new TabPage();
+            button15 = new Button();
             comboBox1 = new ComboBox();
             textBox1 = new TextBox();
             button14 = new Button();
@@ -50,6 +51,7 @@
             button4 = new Button();
             button3 = new Button();
             listBox1 = new ListBox();
+            button16 = new Button();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numericUpDown2).BeginInit();
@@ -156,6 +158,8 @@
             // 
             // tabPage2
             // 
+            tabPage2.Controls.Add(button16);
+            tabPage2.Controls.Add(button15);
             tabPage2.Controls.Add(comboBox1);
             tabPage2.Controls.Add(textBox1);
             tabPage2.Controls.Add(button14);
@@ -173,6 +177,16 @@
             tabPage2.TabIndex = 1;
             tabPage2.Text = "Page";
             tabPage2.UseVisualStyleBackColor = true;
+            // 
+            // button15
+            // 
+            button15.Location = new Point(8, 145);
+            button15.Name = "button15";
+            button15.Size = new Size(155, 23);
+            button15.TabIndex = 15;
+            button15.Text = "Result Json";
+            button15.UseVisualStyleBackColor = true;
+            button15.Click += button15_Click;
             // 
             // comboBox1
             // 
@@ -290,6 +304,16 @@
             listBox1.Size = new Size(792, 140);
             listBox1.TabIndex = 2;
             // 
+            // button16
+            // 
+            button16.Location = new Point(182, 145);
+            button16.Name = "button16";
+            button16.Size = new Size(132, 23);
+            button16.TabIndex = 16;
+            button16.Text = "Ping";
+            button16.UseVisualStyleBackColor = true;
+            button16.Click += button16_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 17F);
@@ -334,5 +358,7 @@
         private Button button14;
         private TextBox textBox1;
         private ComboBox comboBox1;
+        private Button button15;
+        private Button button16;
     }
 }

@@ -2,6 +2,7 @@ using Mortise.Accessibility.Abstractions;
 using Mortise.BrowserAccessibility;
 using Mortise.ChromiumAccessibility.Puppeteer.Options;
 using Tenon.Infra.Windows.Form.Common;
+using Tenon.Serialization.Abstractions;
 using Point = System.Drawing.Point;
 
 namespace Mortise.ChromiumAccessibility.PuppeteerSample;
@@ -11,14 +12,16 @@ public partial class Form1 : Form
     private readonly ChromiumAccessible _accessible;
 
     private readonly Dictionary<string, Point> _elecFromPoints = new();
+    private readonly ISerializer _serializer;
 
     private IBrowserAccessibleAction? _browser;
 
     private Point _elecfromPoint;
     private IPageAccessibleAction _page;
 
-    public Form1(Accessible accessible)
+    public Form1(Accessible accessible, ISerializer serializer)
     {
+        _serializer = serializer ?? throw new ArgumentNullException(nameof(serializer));
         accessible = accessible ?? throw new ArgumentNullException(nameof(accessible));
         if (accessible is ChromiumAccessible chromiumAccessible)
             _accessible = chromiumAccessible;
@@ -223,4 +226,23 @@ public partial class Form1 : Form
     {
         comboBox1.SelectedIndex = 0;
     }
+
+    private void button15_Click(object sender, EventArgs e)
+    {
+        var json = _serializer.SerializeObject(new PingResponse
+        {
+            Frame = null,
+            Result = "hello world"
+        });
+        AddLog(json);
+    }
+
+    private async void button16_Click(object sender, EventArgs e)
+    {
+        await _page.Ping();
+    }
+}
+
+public sealed class PingResponse : Response<string>
+{
 }
