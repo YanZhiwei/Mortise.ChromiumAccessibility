@@ -16,7 +16,6 @@
 	  <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="8.0.0" />
 	  <PackageReference Include="PuppeteerSharp" Version="18.0.3" />
 	  <PackageReference Include="Yitter.IdGenerator" Version="1.0.14" />
-	  <ProjectReference Include="..\Mortise.ChromiumAccessibility.Puppeteer.Extensions\Mortise.ChromiumAccessibility.Puppeteer.Extensions.csproj" />
 	  <ProjectReference Include="..\Mortise.ChromiumAccessibility\Mortise.ChromiumAccessibility.csproj" />
   </ItemGroup>
 

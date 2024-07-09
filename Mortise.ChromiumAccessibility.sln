@@ -6,8 +6,6 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Mortise.ChromiumAccessibili
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Mortise.ChromiumAccessibility.Puppeteer", "Mortise.ChromiumAccessibility.Puppeteer\Mortise.ChromiumAccessibility.Puppeteer.csproj", "{5C5BD20A-41E0-464B-81AD-5C45BCAC9C1B}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Mortise.ChromiumAccessibility.Puppeteer.Extensions", "Mortise.ChromiumAccessibility.Puppeteer.Extensions\Mortise.ChromiumAccessibility.Puppeteer.Extensions.csproj", "{60EC09BC-8504-438D-A70D-168F284E9FC2}"
-EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Mortise.ChromeAccessibility.Windows", "Mortise.ChromeAccessibility.Windows\Mortise.ChromeAccessibility.Windows.csproj", "{FFF7602D-28D7-472A-B727-1E32DFA84711}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Mortise.EdgeAccessibility.Windows", "Mortise.EdgeAccessibility.Windows\Mortise.EdgeAccessibility.Windows.csproj", "{607A352A-C9C7-4F29-A52D-CE9D1895FA50}"
@@ -40,10 +38,6 @@ Global
 		{5C5BD20A-41E0-464B-81AD-5C45BCAC9C1B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5C5BD20A-41E0-464B-81AD-5C45BCAC9C1B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5C5BD20A-41E0-464B-81AD-5C45BCAC9C1B}.Release|Any CPU.Build.0 = Release|Any CPU
-		{60EC09BC-8504-438D-A70D-168F284E9FC2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{60EC09BC-8504-438D-A70D-168F284E9FC2}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{60EC09BC-8504-438D-A70D-168F284E9FC2}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{60EC09BC-8504-438D-A70D-168F284E9FC2}.Release|Any CPU.Build.0 = Release|Any CPU
 		{FFF7602D-28D7-472A-B727-1E32DFA84711}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{FFF7602D-28D7-472A-B727-1E32DFA84711}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{FFF7602D-28D7-472A-B727-1E32DFA84711}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -72,6 +66,20 @@ Global
 		{0612DD37-944B-4158-9CFB-C5A5CF050195}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0612DD37-944B-4158-9CFB-C5A5CF050195}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{0612DD37-944B-4158-9CFB-C5A5CF050195}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{00B1BAAA-D808-459E-822D-14C6C19665C8} = {B7A86835-6F5E-4961-97AD-08D6EE0509C0}
+		{329BD350-5374-41FF-9565-E3A7AE23FF85} = {B7A86835-6F5E-4961-97AD-08D6EE0509C0}
+		{0612DD37-944B-4158-9CFB-C5A5CF050195} = {2B75ECC7-B730-4E51-A4DE-002327A3841B}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {68D9A371-1A39-4318-9A37-9193A5FC9194}
+	EndGlobalSection
+EndGlobal
+ny CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

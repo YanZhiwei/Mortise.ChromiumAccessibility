@@ -1,5 +1,4 @@
-﻿using Mortise.ChromiumAccessibility.Puppeteer.Extensions.Models;
-using PuppeteerSharp;
+﻿using PuppeteerSharp;
 
 namespace Mortise.ChromiumAccessibility.Puppeteer.Extensions;
 
@@ -32,25 +31,25 @@ public static class PageExtension
             throw new NullReferenceException(nameof(page));
     }
 
-    public static async Task<string> EvaluateExpressionAsync<TReq>(this IPage page,
-        PerformRequest<TReq> request)
-    {
-        CheckPage(page);
-        var evaluateScript = request.GenerateScript();
-        var evaluateResult =
-            await page.EvaluateExpressionAsync<string>(evaluateScript).ConfigureAwait(false);
-        return evaluateResult;
-    }
+    //public static async Task<string> EvaluateExpressionAsync<TReq>(this IPage page,
+    //    PerformRequest<TReq> request)
+    //{
+    //    CheckPage(page);
+    //    var evaluateScript = request.GenerateScript();
+    //    var evaluateResult =
+    //        await page.EvaluateExpressionAsync<string>(evaluateScript).ConfigureAwait(false);
+    //    return evaluateResult;
+    //}
 
-    public static async Task<dynamic> EvaluateFunctionAsync<TReq>(this IPage page,
-        PerformRequest<TReq> request)
-    {
-        CheckPage(page);
-        var evaluateScript = request.GenerateScript();
-        var evaluateResult =
-            await page.EvaluateFunctionAsync<dynamic>(evaluateScript).ConfigureAwait(false);
-        return evaluateResult;
-    }
+    //public static async Task<dynamic> EvaluateFunctionAsync<TReq>(this IPage page,
+    //    PerformRequest<TReq> request)
+    //{
+    //    CheckPage(page);
+    //    var evaluateScript = request.GenerateScript();
+    //    var evaluateResult =
+    //        await page.EvaluateFunctionAsync<dynamic>(evaluateScript).ConfigureAwait(false);
+    //    return evaluateResult;
+    //}
 
     public static async Task<bool> IsReadyAsync(this IPage page)
     {
