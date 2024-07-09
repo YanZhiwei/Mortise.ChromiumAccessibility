@@ -6,28 +6,29 @@ using PuppeteerSharp;
 using Tenon.Mapper.Abstractions;
 using Tenon.Serialization.Abstractions;
 using LaunchOptions = Mortise.BrowserAccessibility.Options.LaunchOptions;
+using BrowserTypes = Mortise.BrowserAccessibility.BrowserTypes;
 
 namespace Mortise.ChromiumAccessibility.Puppeteer;
 
 [Serializable]
 public sealed class PuppeteerAccessibleAction : IChromiumAccessibleAction
 {
-    private readonly SupportedBrowser _browserType;
-    private readonly IAccessibleContext _context;
+    private readonly BrowserTypes _browserType;
+    private readonly IBrowserAccessibleContext _context;
     private readonly IObjectMapper _mapper;
-    private readonly Lazy<ChromiumAccessibleDescriptor> _metadata;
+    private readonly Lazy<BrowserAccessibleDescriptor> _metadata;
     private readonly ISerializer _serializer;
 
-    public PuppeteerAccessibleAction(IAccessibleContext context, IObjectMapper mapper, ISerializer serializer)
+    public PuppeteerAccessibleAction(IBrowserAccessibleContext context, IObjectMapper mapper, ISerializer serializer)
     {
         _context = context ?? throw new ArgumentNullException(nameof(context));
         _mapper = mapper;
         _serializer = serializer;
-        _metadata = new Lazy<ChromiumAccessibleDescriptor>(() => _context.GetMetadata());
+        _metadata = new Lazy<BrowserAccessibleDescriptor>(() => _context.GetDescriptor());
         _browserType = _metadata.Value.BrowserType;
     }
 
-    public ConcurrentDictionary<SupportedBrowser, List<IBrowserAccessibleAction>> BrowserAccessible { get; } = new();
+    public ConcurrentDictionary<BrowserTypes, List<IBrowserAccessibleAction>> BrowserAccessible { get; } = new();
 
     public async Task<IBrowserAccessibleAction?> LaunchAsync(LaunchOptions options, int timeoutSeconds = 30)
     {

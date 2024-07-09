@@ -239,7 +239,8 @@ public partial class Form1 : Form
 
     private async void button16_Click(object sender, EventArgs e)
     {
-        await _page.Ping();
+        var result = await _page.Ping();
+        AddLog($"Ping Result:{result}");
     }
 }
 

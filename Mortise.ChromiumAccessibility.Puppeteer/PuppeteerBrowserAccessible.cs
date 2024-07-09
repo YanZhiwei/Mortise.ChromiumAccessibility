@@ -1,21 +1,20 @@
 ﻿using System.Diagnostics;
-using AutoMapper;
 using Mortise.BrowserAccessibility;
 using Mortise.ChromiumAccessibility.Puppeteer.Extensions;
 using PuppeteerSharp;
 using Tenon.Mapper.Abstractions;
 using Tenon.Serialization.Abstractions;
+using BrowserTypes = Mortise.BrowserAccessibility.BrowserTypes;
 
 namespace Mortise.ChromiumAccessibility.Puppeteer;
 
 public sealed class PuppeteerBrowserAccessible : IBrowserAccessibleAction
 {
     private readonly IBrowser _browser;
+    private readonly BrowserTypes _browserType;
+    private readonly Lazy<BrowserAccessibleDescriptor> _descriptor;
     private readonly IObjectMapper _mapper;
     private readonly ISerializer _serializer;
-    private readonly SupportedBrowser _browserType;
-    private readonly IAccessibleContext _context;
-    private readonly Lazy<ChromiumAccessibleDescriptor> _descriptor;
 
     public PuppeteerBrowserAccessible(IBrowser browser, IObjectMapper mapper, ISerializer serializer)
     {
@@ -28,6 +27,7 @@ public sealed class PuppeteerBrowserAccessible : IBrowserAccessibleAction
     public bool IsConnected => _browser?.IsConnected ?? false;
     public Process Process { get; }
     public string UniqueId => _browser?.GetKeyId() ?? string.Empty;
+    public IBrowserAccessibleContext Context { get; }
 
     public async Task<IPageAccessibleAction[]?> GetPagesAsync()
     {

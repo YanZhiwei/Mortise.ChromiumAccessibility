@@ -1,11 +1,13 @@
-﻿namespace Mortise.ChromiumAccessibility.Configurations;
+﻿using Mortise.BrowserAccessibility;
+
+namespace Mortise.ChromiumAccessibility.Configurations;
 
 public sealed class ChromiumAccessibleOptions
 {
     internal IList<IChromiumAccessibleOptionsExtension> AccessibleOptions { get; } =
         new List<IChromiumAccessibleOptionsExtension>();
 
-    public IAccessibleContext Context { get; set; }
+    public IBrowserAccessibleContext Context { get; set; }
 
     public void RegisterAccessible(IChromiumAccessibleOptionsExtension accessibleOptionsExtension)
     {

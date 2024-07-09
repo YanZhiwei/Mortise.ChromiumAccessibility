@@ -1,10 +1,11 @@
 ﻿using System.Diagnostics;
 using System.Drawing;
+using Mortise.BrowserAccessibility;
 using Mortise.ChromiumAccessibility;
 
 namespace Mortise.EdgeAccessibility.Windows
 {
-    public sealed class EdgeAccessibleContext : IAccessibleContext
+    public sealed class EdgeAccessibleContext : IBrowserAccessibleContext
     {
         public  Process[] GetRunningProcess()
         {
@@ -18,7 +19,7 @@ namespace Mortise.EdgeAccessibility.Windows
             throw new NotImplementedException();
         }
 
-        public  Rectangle GetRenderWidgetBoundingRectangle()
+        public  Rectangle GetRenderBoundingRectangle()
         {
             throw new NotImplementedException();
         }
@@ -33,7 +34,7 @@ namespace Mortise.EdgeAccessibility.Windows
             throw new NotImplementedException();
         }
 
-        public  ChromiumAccessibleDescriptor GetMetadata()
+        public  BrowserAccessibleDescriptor GetDescriptor()
         {
             throw new NotImplementedException();
         }

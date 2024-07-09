@@ -1,6 +1,6 @@
-﻿namespace Mortise.ChromiumAccessibility;
+﻿namespace Mortise.BrowserAccessibility;
 
-public enum SupportedBrowser
+public enum BrowserTypes
 {
     /// <summary>
     ///     Chrome.

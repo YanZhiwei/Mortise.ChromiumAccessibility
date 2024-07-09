@@ -1,27 +1,27 @@
 ﻿using System.Diagnostics;
 using System.Drawing;
 
-namespace Mortise.ChromiumAccessibility;
+namespace Mortise.BrowserAccessibility;
 
-public interface IAccessibleContext
+public interface IBrowserAccessibleContext
 {
     public Process[] GetRunningProcess();
 
     /// <summary>
-    ///     获取Chromium矩形框
+    ///     获取矩形框
     /// </summary>
     /// <returns></returns>
     public Rectangle GetBoundingRectangle();
 
     /// <summary>
-    ///     获取Chromium RenderWidget矩形框
+    ///     获取RenderWidget矩形框
     /// </summary>
     /// <returns></returns>
-    public Rectangle GetRenderWidgetBoundingRectangle();
+    public Rectangle GetRenderBoundingRectangle();
 
     public void SetMaximize();
 
     public void SetMinimize();
 
-    public ChromiumAccessibleDescriptor GetMetadata();
+    public BrowserAccessibleDescriptor GetDescriptor();
 }

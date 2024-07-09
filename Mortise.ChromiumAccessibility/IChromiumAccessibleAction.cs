@@ -6,6 +6,6 @@ namespace Mortise.ChromiumAccessibility;
 
 public interface IChromiumAccessibleAction
 {
-    ConcurrentDictionary<SupportedBrowser, List<IBrowserAccessibleAction>> BrowserAccessible { get; }
+    ConcurrentDictionary<BrowserTypes, List<IBrowserAccessibleAction>> BrowserAccessible { get; }
     Task<IBrowserAccessibleAction?> LaunchAsync(LaunchOptions options, int timeoutSeconds = 30);
 }

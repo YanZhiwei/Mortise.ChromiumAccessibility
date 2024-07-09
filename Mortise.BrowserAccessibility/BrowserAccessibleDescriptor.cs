@@ -1,8 +1,8 @@
 ﻿using Mortise.Accessibility.Abstractions;
 
-namespace Mortise.ChromiumAccessibility;
+namespace Mortise.BrowserAccessibility;
 
-public class ChromiumAccessibleDescriptor : IAccessibleDescriptor
+public class BrowserAccessibleDescriptor : IAccessibleDescriptor
 {
     public string ExecutablePath { get; set; }
 
@@ -10,7 +10,7 @@ public class ChromiumAccessibleDescriptor : IAccessibleDescriptor
 
     public Version Version { get; set; }
 
-    public SupportedBrowser BrowserType { get; set; }
+    public BrowserTypes BrowserType { get; set; }
     public string[] SupportedProcessNames { get; set; }
     public string IdentityString { get; set; }
 }

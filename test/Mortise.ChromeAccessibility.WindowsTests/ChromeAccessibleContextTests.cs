@@ -22,7 +22,7 @@ public class ChromeAccessibleContextTests
     [TestMethod]
     public void GetMetadataTest()
     {
-        var actual = _accessibleContext.GetMetadata();
+        var actual = _accessibleContext.GetDescriptor();
         Assert.IsNotNull(actual.ExecutablePath);
     }
 
@@ -36,7 +36,7 @@ public class ChromeAccessibleContextTests
     [TestMethod]
     public void GetRenderWidgetBoundingRectangleTest()
     {
-        var actual = _accessibleContext.GetRenderWidgetBoundingRectangle();
+        var actual = _accessibleContext.GetRenderBoundingRectangle();
         Assert.IsNotNull(actual);
     }
 }
