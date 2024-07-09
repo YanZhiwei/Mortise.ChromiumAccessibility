@@ -13,7 +13,7 @@ public abstract class Request<TRes>
 
     protected abstract Task<Response<TRes>> EvaluateAsync(IFunction function);
 
-    protected abstract Task<Response<TRes>> ContinueEvaluateAsync(IFrame iframe);
+    protected abstract Task<Response<TRes>> ContinueEvaluateAsync(Frame iframe);
 
     public async Task ExecuteAsync(IFunction function)
     {
@@ -29,7 +29,7 @@ public abstract class Request<TRes>
 
     private async Task OnContinueExecuteRequestAsync(Response<TRes> response)
     {
-        var iframes = response.Frame.ChildFrames;
+        var iframes = response.Frame.Child;
         foreach (var iframe in iframes)
         {
             var iframeResponse = await ContinueEvaluateAsync(iframe);

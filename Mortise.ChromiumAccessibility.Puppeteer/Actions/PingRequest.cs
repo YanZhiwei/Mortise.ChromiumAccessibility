@@ -1,35 +1,26 @@
 ﻿using Mortise.BrowserAccessibility;
-using Mortise.BrowserAccessibility.Options;
 
 namespace Mortise.ChromiumAccessibility.Puppeteer.Actions;
 
-public class PingRequest : Request<string>
+public class PingRequest : PuppeteerRequest<string>
 {
     private readonly PuppeteerPageAccessible _pageAccessible;
 
-    public PingRequest(IPageAccessibleAction pageAccessible)
+    public PingRequest(IPageAccessibleAction pageAccessible) : base(pageAccessible)
     {
         if (pageAccessible is not PuppeteerPageAccessible puppeteerPage)
             throw new NotSupportedException(nameof(pageAccessible));
         _pageAccessible = puppeteerPage;
     }
 
-    protected override async Task OnBeforeRequestAsync()
-    {
-        await _pageAccessible.InjectScriptAsync(new InjectScriptOptions
-        {
-            Id = "Mortise.ChromiumAccessibility",
-            Content = ResourceDefaults.PluginScriptContent
-        });
-    }
-
-
     protected override async Task<Response<string>> EvaluateAsync(IFunction function)
     {
-        return await _pageAccessible.NativePage.EvaluateFunctionAsync<Response<string>>(function.ToString());
+        var script = function.ToString();
+        return await _pageAccessible.NativePage.EvaluateFunctionAsync<Response<string>>(script);
     }
 
-    protected override async Task<Response<string>> ContinueEvaluateAsync(IFrame iframe)
+
+    protected override async Task<Response<string>> ContinueEvaluateAsync(Frame iframe)
     {
         throw new NotImplementedException();
     }

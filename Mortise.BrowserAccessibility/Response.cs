@@ -1,8 +1,8 @@
 ﻿namespace Mortise.BrowserAccessibility;
 
-public class Response<TRes>
+public class Response<TRes> 
 {
-    public IFrame? Frame { get; set; }
+    public Frame? Frame { get; set; }
 
     public TRes? Result { get; set; }
 

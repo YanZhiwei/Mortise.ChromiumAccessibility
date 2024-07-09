@@ -9,8 +9,14 @@ class elementFromPointResult {
 
 window.tenon_pluginsMap = {
   pingTab: function (param) {
-    /*      console.log("Plugin called with parameter: " + param)*/
-    return "Plugin called with parameter: " + param;
+    console.log("Plugin called with parameter: " + param);
+    const result = {
+      Frame: null,
+      Result: param,
+      Ok: true,
+      IsNavigationRequest: false,
+    };
+    return result;
   },
   elementFromPoint: function (point) {
     // 边界情况处理
@@ -134,16 +140,13 @@ window.tenon_pluginsMap = {
 
 window.tenon_call_plugin = async function (pluginName, param) {
   try {
-    return {
-      code: 1,
-      result: await (async function (pluginName, param) {
-        const plugin = window.tenon_pluginsMap[pluginName];
-        if (!plugin) {
-          throw new Error("Plugin: " + pluginName + " isn't registered.");
-        }
-        return plugin(param);
-      })(pluginName, param),
-    };
+    return await (async function (pluginName, param) {
+      const plugin = window.tenon_pluginsMap[pluginName];
+      if (!plugin) {
+        throw new Error("Plugin: " + pluginName + " isn't registered.");
+      }
+      return plugin(param);
+    })(pluginName, param);
   } catch (error) {
     return {
       code: error.code || 500,
