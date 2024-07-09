@@ -2,21 +2,8 @@
 
 namespace Mortise.BrowserAccessibility;
 
-public class BrowserAccessible : Accessible
+public abstract class BrowserAccessible(IBrowserAccessibleContext context) : Accessible
 {
-    protected readonly IBrowserAccessibleContext Context;
-    protected BrowserAccessibleDescriptor Descriptor;
-    protected BrowserAccessible(IBrowserAccessibleContext context)
-    {
-        Context = context ?? throw new ArgumentNullException(nameof(context));
-        Descriptor = context.GetDescriptor();
-    }
-    public override void Record(object component)
-    {
-    }
-
-    public override AccessibleComponent? FindComponent(Accessible accessible)
-    {
-        return null;
-    }
+    protected readonly IBrowserAccessibleContext Context = context ?? throw new ArgumentNullException(nameof(context));
+    protected BrowserAccessibleDescriptor Descriptor = context.GetDescriptor();
 }

@@ -1,4 +1,5 @@
-﻿using Mortise.BrowserAccessibility;
+﻿using Mortise.Accessibility.Abstractions;
+using Mortise.BrowserAccessibility;
 using Mortise.BrowserAccessibility.Options;
 
 namespace Mortise.ChromiumAccessibility;
@@ -18,5 +19,15 @@ public class ChromiumAccessible : BrowserAccessible
         if (string.IsNullOrEmpty(options.ExecutablePath))
             options.ExecutablePath = Descriptor.ExecutablePath;
         return await _accessibleAction.LaunchAsync(options, timeoutSeconds);
+    }
+
+    public override void Record(object component)
+    {
+        throw new NotImplementedException();
+    }
+
+    public override AccessibleComponent? FindComponent(Accessible accessible)
+    {
+        throw new NotImplementedException();
     }
 }
