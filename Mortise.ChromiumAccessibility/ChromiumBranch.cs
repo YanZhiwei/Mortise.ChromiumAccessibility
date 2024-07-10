@@ -2,7 +2,6 @@
 
 public enum ChromiumBranch
 {
-    None,
     Edge,
     Chrome
 }

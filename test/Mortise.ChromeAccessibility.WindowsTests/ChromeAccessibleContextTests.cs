@@ -36,7 +36,7 @@ public class ChromeAccessibleContextTests
     [TestMethod]
     public void GetRenderWidgetBoundingRectangleTest()
     {
-        var actual = _accessibleContext.GetRenderBoundingRectangle();
+        var actual = _accessibleContext.GetRenderingBoundingRectangle();
         Assert.IsNotNull(actual);
     }
 }

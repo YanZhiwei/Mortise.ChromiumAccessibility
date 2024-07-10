@@ -4,21 +4,20 @@ using Mortise.ChromiumAccessibility.Puppeteer.Extensions;
 using PuppeteerSharp;
 using Tenon.Mapper.Abstractions;
 using Tenon.Serialization.Abstractions;
-using BrowserTypes = Mortise.BrowserAccessibility.BrowserTypes;
 
 namespace Mortise.ChromiumAccessibility.Puppeteer;
 
 public sealed class PuppeteerBrowserAccessible : IBrowserAccessibleAction
 {
     private readonly IBrowser _browser;
-    private readonly BrowserTypes _browserType;
-    private readonly Lazy<BrowserDescriptor> _descriptor;
+    private readonly ChromiumDescriptor _descriptor;
     private readonly IObjectMapper _mapper;
     private readonly ISerializer _serializer;
 
-    public PuppeteerBrowserAccessible(IBrowser browser, IObjectMapper mapper, ISerializer serializer)
+    public PuppeteerBrowserAccessible(IBrowser browser, ChromiumDescriptor descriptor, IObjectMapper mapper, ISerializer serializer)
     {
         _browser = browser ?? throw new ArgumentNullException(nameof(browser));
+        _descriptor = descriptor;
         _mapper = mapper;
         _serializer = serializer;
         Process = _browser.Process;

@@ -1,6 +1,7 @@
 ﻿using System.Drawing;
 using Microsoft.Win32;
 using Mortise.BrowserAccessibility;
+using Mortise.ChromiumAccessibility;
 using Tenon.Infra.Windows.Win32;
 using Process = System.Diagnostics.Process;
 
@@ -22,7 +23,7 @@ public sealed class WindowsChromeAccessibleContext : IBrowserAccessibleContext
         return rectangle ?? Rectangle.Empty;
     }
 
-    public Rectangle GetRenderBoundingRectangle()
+    public Rectangle GetRenderingBoundingRectangle()
     {
         var mainWindowHandle = GetMainWindowHandle();
         if (mainWindowHandle == IntPtr.Zero)
@@ -47,14 +48,15 @@ public sealed class WindowsChromeAccessibleContext : IBrowserAccessibleContext
 
     public BrowserDescriptor GetDescriptor()
     {
-        var metadata = new BrowserDescriptor
+        var descriptor = new ChromiumDescriptor
         {
             SupportedProcessNames = ["chrome"],
             IdentityString = "chrome",
             ExecutablePath = GetExecutablePath(),
-            BrowserType = BrowserTypes.Chrome
+            Engine = BrowserEngine.Chromium,
+            Branch = ChromiumBranch.Chrome
         };
-        return metadata;
+        return descriptor;
     }
 
     private string? GetExecutablePath()

@@ -7,6 +7,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Converters\**" />
+    <EmbeddedResource Remove="Converters\**" />
+    <None Remove="Converters\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Mortise.Accessibility.Abstractions" Version="0.0.1-alpha-202407031336" />
     <PackageReference Include="Microsoft.Extensions.Configuration" Version="8.0.0" />
     <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="8.0.0" />
@@ -22,11 +28,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Converters\" />
+    <ProjectReference Include="..\Mortise.BrowserAccessibility\Mortise.BrowserAccessibility.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Mortise.BrowserAccessibility\Mortise.BrowserAccessibility.csproj" />
+    <Folder Include="Models\" />
   </ItemGroup>
 
   <!--<ItemGroup>

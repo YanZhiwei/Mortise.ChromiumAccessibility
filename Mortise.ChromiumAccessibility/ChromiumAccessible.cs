@@ -5,9 +5,13 @@ using Mortise.BrowserAccessibility.Options;
 namespace Mortise.ChromiumAccessibility;
 
 [Serializable]
-public class ChromiumAccessible(IBrowserAccessibleContext context)
-    : BrowserAccessible(context)
+public class ChromiumAccessible : BrowserAccessible
 {
+    public ChromiumAccessible(IBrowserAccessibleContext context) : base(context)
+    {
+        Engine = BrowserEngine.Chromium;
+    }
+
     public virtual async Task<IBrowserAccessibleAction?> LaunchAsync(LaunchOptions options, int timeoutSeconds = 30)
     {
         return await Task.FromResult<IBrowserAccessibleAction>(null);

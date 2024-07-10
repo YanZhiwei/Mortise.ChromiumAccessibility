@@ -16,7 +16,7 @@ public sealed class EdgeAccessibleContext : IBrowserAccessibleContext
         throw new NotImplementedException();
     }
 
-    public Rectangle GetRenderBoundingRectangle()
+    public Rectangle GetRenderingBoundingRectangle()
     {
         throw new NotImplementedException();
     }
