@@ -6,6 +6,7 @@ using PuppeteerSharp;
 using Tenon.Mapper.Abstractions;
 using Tenon.Serialization.Abstractions;
 using LaunchOptions = Mortise.BrowserAccessibility.Options.LaunchOptions;
+using Point = System.Drawing.Point;
 
 namespace Mortise.ChromiumAccessibility.Puppeteer;
 
@@ -67,5 +68,10 @@ public sealed class PuppeteerAccessible : ChromiumAccessible
                     browserAccessibles.Remove(browserAccessible);
             }
         }
+    }
+
+    public override Task<IPageAccessibleAction> AttachTo(Point location, string process)
+    {
+        return base.AttachTo(location, process);
     }
 }

@@ -1,4 +1,5 @@
-﻿using Mortise.Accessibility.Abstractions;
+﻿using System.Drawing;
+using Mortise.Accessibility.Abstractions;
 using Mortise.BrowserAccessibility;
 using Mortise.BrowserAccessibility.Options;
 
@@ -25,5 +26,10 @@ public class ChromiumAccessible : BrowserAccessible
     public override AccessibleComponent? FindComponent(Accessible accessible)
     {
         throw new NotImplementedException();
+    }
+
+    public override async Task<IPageAccessibleAction> AttachTo(Point location, string process)
+    {
+        return await Task.FromResult<IPageAccessibleAction>(null);
     }
 }
