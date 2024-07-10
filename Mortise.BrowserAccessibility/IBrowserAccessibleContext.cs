@@ -23,5 +23,5 @@ public interface IBrowserAccessibleContext
 
     public void SetMinimize();
 
-    public BrowserAccessibleDescriptor GetDescriptor();
+    public BrowserDescriptor GetDescriptor();
 }

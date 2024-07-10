@@ -1,4 +1,5 @@
 ﻿using System.Collections.Concurrent;
+using Mortise.Accessibility.Abstractions;
 using Mortise.BrowserAccessibility;
 using Mortise.ChromiumAccessibility.Puppeteer.Extensions;
 using Mortise.ChromiumAccessibility.Puppeteer.Options;
@@ -11,39 +12,37 @@ using BrowserTypes = Mortise.BrowserAccessibility.BrowserTypes;
 namespace Mortise.ChromiumAccessibility.Puppeteer;
 
 [Serializable]
-public sealed class PuppeteerAccessibleAction : IChromiumAccessibleAction
+public sealed class PuppeteerAccessible : ChromiumAccessible
 {
     private readonly BrowserTypes _browserType;
-    private readonly IBrowserAccessibleContext _context;
     private readonly IObjectMapper _mapper;
-    private readonly Lazy<BrowserAccessibleDescriptor> _metadata;
     private readonly ISerializer _serializer;
 
-    public PuppeteerAccessibleAction(IBrowserAccessibleContext context, IObjectMapper mapper, ISerializer serializer)
+    public PuppeteerAccessible(IBrowserAccessibleContext context, IObjectMapper mapper, ISerializer serializer) :
+        base(context)
     {
-        _context = context ?? throw new ArgumentNullException(nameof(context));
         _mapper = mapper;
         _serializer = serializer;
-        _metadata = new Lazy<BrowserAccessibleDescriptor>(() => _context.GetDescriptor());
-        _browserType = _metadata.Value.BrowserType;
+        _browserType = Descriptor.BrowserType;
     }
 
     public ConcurrentDictionary<BrowserTypes, List<IBrowserAccessibleAction>> BrowserAccessible { get; } = new();
 
-    public async Task<IBrowserAccessibleAction?> LaunchAsync(LaunchOptions options, int timeoutSeconds = 30)
+    public override async Task<IBrowserAccessibleAction?> LaunchAsync(LaunchOptions options, int timeoutSeconds = 30)
     {
         if (options is not PuppeteerLaunchOptions puppeteerLaunchOptions)
             throw new NotSupportedException(nameof(options));
+
         var browser = await PuppeteerSharp.Puppeteer.LaunchAsync(new PuppeteerSharp.LaunchOptions
         {
-            ExecutablePath = puppeteerLaunchOptions.ExecutablePath,
+            ExecutablePath =Descriptor.ExecutablePath,
             Headless = puppeteerLaunchOptions.Headless,
             IgnoreHTTPSErrors = puppeteerLaunchOptions.IgnoreHttpsErrors,
             Timeout = (int)TimeSpan.FromSeconds(timeoutSeconds).TotalMilliseconds,
             DefaultViewport = null,
             Args = ["--start-maximized"]
         }).ConfigureAwait(false);
-        var puppeteerBrowser = new PuppeteerBrowserAccessible(browser, _mapper,_serializer);
+        var puppeteerBrowser = new PuppeteerBrowserAccessible(browser, _mapper, _serializer);
         browser.Closed += Browser_Closed;
         BrowserAccessible.AddOrUpdate(_browserType, [puppeteerBrowser], (key, oldValue) =>
         {

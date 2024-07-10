@@ -6,7 +6,7 @@ using Process = System.Diagnostics.Process;
 
 namespace Mortise.ChromeAccessibility.Windows;
 
-public sealed class ChromeAccessibleContext : IBrowserAccessibleContext
+public sealed class WindowsChromeAccessibleContext : IBrowserAccessibleContext
 {
     public Process[] GetRunningProcess()
     {
@@ -45,9 +45,9 @@ public sealed class ChromeAccessibleContext : IBrowserAccessibleContext
         throw new NotImplementedException();
     }
 
-    public BrowserAccessibleDescriptor GetDescriptor()
+    public BrowserDescriptor GetDescriptor()
     {
-        var metadata = new BrowserAccessibleDescriptor
+        var metadata = new BrowserDescriptor
         {
             SupportedProcessNames = ["chrome"],
             IdentityString = "chrome",

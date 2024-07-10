@@ -5,7 +5,7 @@ namespace Mortise.ChromeAccessibility.WindowsTests;
 [TestClass]
 public class ChromeAccessibleContextTests
 {
-    private readonly ChromeAccessibleContext _accessibleContext = new();
+    private readonly WindowsChromeAccessibleContext _accessibleContext = new();
 
     [TestMethod]
     public void ChromeAccessibleContextTest()

@@ -5,20 +5,12 @@ using Mortise.BrowserAccessibility.Options;
 namespace Mortise.ChromiumAccessibility;
 
 [Serializable]
-public class ChromiumAccessible : BrowserAccessible
+public class ChromiumAccessible(IBrowserAccessibleContext context)
+    : BrowserAccessible(context)
 {
-    private readonly IChromiumAccessibleAction _accessibleAction;
-
-    public ChromiumAccessible(IBrowserAccessibleContext context, IChromiumAccessibleAction accessibleAction) : base(context)
+    public virtual async Task<IBrowserAccessibleAction?> LaunchAsync(LaunchOptions options, int timeoutSeconds = 30)
     {
-        _accessibleAction = accessibleAction ?? throw new ArgumentNullException(nameof(accessibleAction));
-    }
-
-    public async Task<IBrowserAccessibleAction?> LaunchAsync(LaunchOptions options, int timeoutSeconds = 30)
-    {
-        if (string.IsNullOrEmpty(options.ExecutablePath))
-            options.ExecutablePath = Descriptor.ExecutablePath;
-        return await _accessibleAction.LaunchAsync(options, timeoutSeconds);
+        return await Task.FromResult<IBrowserAccessibleAction>(null);
     }
 
     public override void Record(object component)

@@ -17,7 +17,7 @@ internal class PuppeteerAccessibleOptionsExtension(ChromiumAccessibleOptions opt
         services.AddAutoMapperSetup(typeof(AutoMapperProfile).Assembly);
         services.AddSystemTextJsonSerializer();
         services.AddSingleton<AccessibleDetector, PuppeteerAccessibleDetector>();
-        services.AddSingleton<IChromiumAccessibleAction, PuppeteerAccessibleAction>();
+        services.AddSingleton<ChromiumAccessible, PuppeteerAccessible>();
         services.AddSingleton<IBrowserAccessibleAction, PuppeteerBrowserAccessible>();
         services.AddSingleton<IPageAccessibleAction, PuppeteerPageAccessible>();
     }

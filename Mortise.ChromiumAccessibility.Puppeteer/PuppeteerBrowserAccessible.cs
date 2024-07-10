@@ -12,7 +12,7 @@ public sealed class PuppeteerBrowserAccessible : IBrowserAccessibleAction
 {
     private readonly IBrowser _browser;
     private readonly BrowserTypes _browserType;
-    private readonly Lazy<BrowserAccessibleDescriptor> _descriptor;
+    private readonly Lazy<BrowserDescriptor> _descriptor;
     private readonly IObjectMapper _mapper;
     private readonly ISerializer _serializer;
 

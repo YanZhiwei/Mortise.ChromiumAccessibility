@@ -1,5 +1,6 @@
 using Mortise.Accessibility.Abstractions;
 using Mortise.BrowserAccessibility;
+using Mortise.ChromiumAccessibility.Puppeteer;
 using Mortise.ChromiumAccessibility.Puppeteer.Options;
 using Tenon.Infra.Windows.Form.Common;
 using Tenon.Serialization.Abstractions;
@@ -9,7 +10,7 @@ namespace Mortise.ChromiumAccessibility.PuppeteerSample;
 
 public partial class Form1 : Form
 {
-    private readonly ChromiumAccessible _accessible;
+    private readonly PuppeteerAccessible _accessible;
 
     private readonly Dictionary<string, Point> _elecFromPoints = new();
     private readonly ISerializer _serializer;
@@ -19,12 +20,12 @@ public partial class Form1 : Form
     private Point _elecfromPoint;
     private IPageAccessibleAction _page;
 
-    public Form1(Accessible accessible, ISerializer serializer)
+    public Form1(ChromiumAccessible accessible, ISerializer serializer)
     {
         _serializer = serializer ?? throw new ArgumentNullException(nameof(serializer));
         accessible = accessible ?? throw new ArgumentNullException(nameof(accessible));
-        if (accessible is ChromiumAccessible chromiumAccessible)
-            _accessible = chromiumAccessible;
+        if (accessible is PuppeteerAccessible puppeteerAccessible)
+            _accessible = puppeteerAccessible;
         else
             throw new NotSupportedException(nameof(accessible));
         InitializeComponent();
