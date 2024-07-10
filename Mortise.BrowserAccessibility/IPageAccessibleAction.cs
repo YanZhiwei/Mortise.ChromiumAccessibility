@@ -1,4 +1,5 @@
-﻿using Mortise.BrowserAccessibility.Options;
+﻿using System.Drawing;
+using Mortise.BrowserAccessibility.Options;
 
 namespace Mortise.BrowserAccessibility;
 
@@ -29,4 +30,6 @@ public interface IPageAccessibleAction
     public Task<bool> InjectScriptAsync(InjectScriptOptions options);
 
     public Task<bool> Ping();
+
+    public Task ElementFromPoint(Point location);
 }

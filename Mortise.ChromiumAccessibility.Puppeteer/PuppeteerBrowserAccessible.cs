@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics;
+using AutoMapper;
 using Mortise.BrowserAccessibility;
 using Mortise.ChromiumAccessibility.Puppeteer.Extensions;
 using PuppeteerSharp;
@@ -44,7 +45,8 @@ public sealed class PuppeteerBrowserAccessible : IBrowserAccessibleAction
 
     public async Task<IPageAccessibleAction> GetActivePageAsync()
     {
-        throw new NotImplementedException();
+        var page = await _browser.GetActivePageAsync();
+        return page != null ? new PuppeteerPageAccessible(_browser, page, _mapper, _serializer) : null;
     }
 
     public async Task<IPageAccessibleAction[]?> GetPagesByTitleAsync(string title)

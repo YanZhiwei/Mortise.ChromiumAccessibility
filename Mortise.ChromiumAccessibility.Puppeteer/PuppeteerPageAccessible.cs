@@ -5,6 +5,7 @@ using Mortise.ChromiumAccessibility.Puppeteer.Extensions;
 using PuppeteerSharp;
 using Tenon.Mapper.Abstractions;
 using Tenon.Serialization.Abstractions;
+using Point = System.Drawing.Point;
 
 namespace Mortise.ChromiumAccessibility.Puppeteer;
 
@@ -73,5 +74,10 @@ public sealed class PuppeteerPageAccessible(IBrowser browser, IPage page, IObjec
             Parameter = "hello world"
         });
         return request.Result == "hello world";
+    }
+
+    public async Task ElementFromPoint(Point location)
+    {
+        await Task.CompletedTask;
     }
 }

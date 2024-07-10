@@ -243,6 +243,17 @@ public partial class Form1 : Form
         var result = await _page.Ping();
         AddLog($"Ping Result:{result}");
     }
+
+    private async void button17_Click(object sender, EventArgs e)
+    {
+        var activePage = await _browser.GetActivePageAsync();
+        if (activePage == null)
+            AddLog($"get active page failed");
+        else
+        {
+            AddLog($"get active page:{activePage.Url}");
+        }
+    }
 }
 
 public sealed class PingResponse : Response<string>

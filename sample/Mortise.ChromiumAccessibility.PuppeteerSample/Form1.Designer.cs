@@ -38,6 +38,7 @@
             button2 = new Button();
             button1 = new Button();
             tabPage2 = new TabPage();
+            button16 = new Button();
             button15 = new Button();
             comboBox1 = new ComboBox();
             textBox1 = new TextBox();
@@ -51,7 +52,7 @@
             button4 = new Button();
             button3 = new Button();
             listBox1 = new ListBox();
-            button16 = new Button();
+            button17 = new Button();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numericUpDown2).BeginInit();
@@ -71,6 +72,7 @@
             // 
             // tabPage1
             // 
+            tabPage1.Controls.Add(button17);
             tabPage1.Controls.Add(numericUpDown2);
             tabPage1.Controls.Add(numericUpDown1);
             tabPage1.Controls.Add(button10);
@@ -177,6 +179,16 @@
             tabPage2.TabIndex = 1;
             tabPage2.Text = "Page";
             tabPage2.UseVisualStyleBackColor = true;
+            // 
+            // button16
+            // 
+            button16.Location = new Point(182, 145);
+            button16.Name = "button16";
+            button16.Size = new Size(132, 23);
+            button16.TabIndex = 16;
+            button16.Text = "Ping";
+            button16.UseVisualStyleBackColor = true;
+            button16.Click += button16_Click;
             // 
             // button15
             // 
@@ -304,15 +316,15 @@
             listBox1.Size = new Size(792, 140);
             listBox1.TabIndex = 2;
             // 
-            // button16
+            // button17
             // 
-            button16.Location = new Point(182, 145);
-            button16.Name = "button16";
-            button16.Size = new Size(132, 23);
-            button16.TabIndex = 16;
-            button16.Text = "Ping";
-            button16.UseVisualStyleBackColor = true;
-            button16.Click += button16_Click;
+            button17.Location = new Point(254, 93);
+            button17.Name = "button17";
+            button17.Size = new Size(149, 23);
+            button17.TabIndex = 7;
+            button17.Text = "GetActivePage";
+            button17.UseVisualStyleBackColor = true;
+            button17.Click += button17_Click;
             // 
             // Form1
             // 
@@ -360,5 +372,6 @@
         private ComboBox comboBox1;
         private Button button15;
         private Button button16;
+        private Button button17;
     }
 }
