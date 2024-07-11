@@ -7,7 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Mortise.Accessibility.Abstractions" Version="0.0.1-alpha-202407031336" />
+    <PackageReference Include="Mortise.Accessibility.Abstractions" Version="0.0.1-alpha-202407101424" />
     <PackageReference Include="Tenon.Serialization.Abstractions" Version="0.0.1-alpha-202406271301" />
     <PackageReference Include="Tenon.Serialization.Json" Version="0.0.1-alpha-202406271301" />
   </ItemGroup>

@@ -18,7 +18,9 @@ public static class ServiceCollectionExtension
             serviceExtension.AddAccessible(services);
         services.AddSingleton<Accessible, ChromiumAccessible>();
         services.AddSingleton(options);
-        services.AddSingleton(options.Context);
+        if (options.AccessibleContext == null)
+            throw new ArgumentNullException(nameof(options.AccessibleContext));
+        services.AddSingleton(options.AccessibleContext);
         services.AddAutoMapperSetup(typeof(AutoMapperProfile).Assembly);
         return services;
     }

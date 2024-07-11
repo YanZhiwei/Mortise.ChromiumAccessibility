@@ -20,7 +20,7 @@ public class PuppeteerAccessibleTests
             .AddChromiumAccessible(option =>
             {
                 option.UsePuppeteerAccessible();
-                option.Context = new WindowsChromeAccessibleContext();
+                option.AccessibleContext = new WindowsChromeAccessibleContext();
             })
             .BuildServiceProvider();
     }

@@ -34,7 +34,7 @@ internal static class Program
         services.AddChromiumAccessible(option =>
         {
             option.UsePuppeteerAccessible();
-            option.Context = new WindowsChromeAccessibleContext();
+            option.AccessibleContext = new WindowsChromeAccessibleContext();
         });
     }
 }
