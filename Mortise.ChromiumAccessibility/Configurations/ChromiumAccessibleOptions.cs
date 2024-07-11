@@ -1,4 +1,5 @@
 ﻿using Mortise.BrowserAccessibility;
+using Mortise.Platform;
 
 namespace Mortise.ChromiumAccessibility.Configurations;
 
@@ -8,6 +9,8 @@ public sealed class ChromiumAccessibleOptions
         new List<IChromiumAccessibleOptionsExtension>();
 
     public IBrowserAccessibleContext AccessibleContext { get; set; }
+
+    public ISystemInteraction SystemInteraction { get; set; }
 
     public void RegisterAccessible(IChromiumAccessibleOptionsExtension accessibleOptionsExtension)
     {

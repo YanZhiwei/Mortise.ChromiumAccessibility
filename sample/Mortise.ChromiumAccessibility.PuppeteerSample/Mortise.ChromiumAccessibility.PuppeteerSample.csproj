@@ -26,6 +26,7 @@
     <ProjectReference Include="..\..\Mortise.ChromeAccessibility.Windows\Mortise.ChromeAccessibility.Windows.csproj" />
     <ProjectReference Include="..\..\Mortise.ChromiumAccessibility.Puppeteer\Mortise.ChromiumAccessibility.Puppeteer.csproj" />
     <ProjectReference Include="..\..\Mortise.ChromiumAccessibility\Mortise.ChromiumAccessibility.csproj" />
+    <ProjectReference Include="..\..\Mortise.Platform.Windows\Mortise.Platform.Windows.csproj" />
   </ItemGroup>
 
   <ItemGroup>

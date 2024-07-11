@@ -21,6 +21,10 @@ public static class ServiceCollectionExtension
         if (options.AccessibleContext == null)
             throw new ArgumentNullException(nameof(options.AccessibleContext));
         services.AddSingleton(options.AccessibleContext);
+
+        if (options.SystemInteraction == null)
+            throw new ArgumentNullException(nameof(options.SystemInteraction));
+        services.AddSingleton(options.SystemInteraction);
         services.AddAutoMapperSetup(typeof(AutoMapperProfile).Assembly);
         return services;
     }

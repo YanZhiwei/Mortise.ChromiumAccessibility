@@ -2,6 +2,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Mortise.ChromeAccessibility.Windows;
 using Mortise.ChromiumAccessibility.Extensions;
 using Mortise.ChromiumAccessibility.Puppeteer.Configurations;
+using Mortise.Platform.Windows;
 using Tenon.Serialization.Json.Extensions;
 
 namespace Mortise.ChromiumAccessibility.PuppeteerSample;
@@ -33,8 +34,9 @@ internal static class Program
         services.AddSystemTextJsonSerializer();
         services.AddChromiumAccessible(option =>
         {
-            option.UsePuppeteerAccessible();
             option.AccessibleContext = new WindowsChromeAccessibleContext();
+            option.SystemInteraction = new WindowsSystemInteraction();
+            option.UsePuppeteerAccessible();
         });
     }
 }

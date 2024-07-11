@@ -2,6 +2,7 @@
 using Mortise.BrowserAccessibility;
 using Mortise.ChromiumAccessibility.Puppeteer.Extensions;
 using Mortise.ChromiumAccessibility.Puppeteer.Options;
+using Mortise.Platform;
 using PuppeteerSharp;
 using Tenon.Mapper.Abstractions;
 using Tenon.Serialization.Abstractions;
@@ -14,12 +15,14 @@ namespace Mortise.ChromiumAccessibility.Puppeteer;
 public sealed class PuppeteerAccessible : ChromiumAccessible
 {
     private readonly ChromiumDescriptor _chromiumDescriptor;
+    private readonly ISystemInteraction _systemInteraction;
     private readonly IObjectMapper _mapper;
     private readonly ISerializer _serializer;
 
-    public PuppeteerAccessible(IBrowserAccessibleContext context, IObjectMapper mapper, ISerializer serializer) :
+    public PuppeteerAccessible(IBrowserAccessibleContext context, ISystemInteraction systemInteraction, IObjectMapper mapper, ISerializer serializer) :
         base(context)
     {
+        _systemInteraction = systemInteraction;
         _mapper = mapper;
         _serializer = serializer;
         _chromiumDescriptor = context.GetDescriptor() as ChromiumDescriptor;
