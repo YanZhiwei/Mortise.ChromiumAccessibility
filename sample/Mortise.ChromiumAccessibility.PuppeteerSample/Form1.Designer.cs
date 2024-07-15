@@ -30,6 +30,8 @@
         {
             tabControl1 = new TabControl();
             tabPage1 = new TabPage();
+            button18 = new Button();
+            button17 = new Button();
             numericUpDown2 = new NumericUpDown();
             numericUpDown1 = new NumericUpDown();
             button10 = new Button();
@@ -52,7 +54,7 @@
             button4 = new Button();
             button3 = new Button();
             listBox1 = new ListBox();
-            button17 = new Button();
+            button19 = new Button();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numericUpDown2).BeginInit();
@@ -72,6 +74,8 @@
             // 
             // tabPage1
             // 
+            tabPage1.Controls.Add(button19);
+            tabPage1.Controls.Add(button18);
             tabPage1.Controls.Add(button17);
             tabPage1.Controls.Add(numericUpDown2);
             tabPage1.Controls.Add(numericUpDown1);
@@ -87,6 +91,26 @@
             tabPage1.TabIndex = 0;
             tabPage1.Text = "Browser ";
             tabPage1.UseVisualStyleBackColor = true;
+            // 
+            // button18
+            // 
+            button18.Location = new Point(29, 139);
+            button18.Name = "button18";
+            button18.Size = new Size(75, 23);
+            button18.TabIndex = 8;
+            button18.Text = "Start";
+            button18.UseVisualStyleBackColor = true;
+            button18.Click += button18_Click;
+            // 
+            // button17
+            // 
+            button17.Location = new Point(254, 93);
+            button17.Name = "button17";
+            button17.Size = new Size(149, 23);
+            button17.TabIndex = 7;
+            button17.Text = "GetActivePage";
+            button17.UseVisualStyleBackColor = true;
+            button17.Click += button17_Click;
             // 
             // numericUpDown2
             // 
@@ -316,15 +340,15 @@
             listBox1.Size = new Size(792, 140);
             listBox1.TabIndex = 2;
             // 
-            // button17
+            // button19
             // 
-            button17.Location = new Point(254, 93);
-            button17.Name = "button17";
-            button17.Size = new Size(149, 23);
-            button17.TabIndex = 7;
-            button17.Text = "GetActivePage";
-            button17.UseVisualStyleBackColor = true;
-            button17.Click += button17_Click;
+            button19.Location = new Point(126, 139);
+            button19.Name = "button19";
+            button19.Size = new Size(75, 23);
+            button19.TabIndex = 9;
+            button19.Text = "Stop";
+            button19.UseVisualStyleBackColor = true;
+            button19.Click += button19_Click;
             // 
             // Form1
             // 
@@ -373,5 +397,7 @@
         private Button button15;
         private Button button16;
         private Button button17;
+        private Button button18;
+        private Button button19;
     }
 }

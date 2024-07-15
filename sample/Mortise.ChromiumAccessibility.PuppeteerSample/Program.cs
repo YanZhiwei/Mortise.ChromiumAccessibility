@@ -1,4 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
+using Mortise.Accessibility.Highlighter.Abstractions;
+using Mortise.Accessibility.Highlighter.Windows;
 using Mortise.ChromeAccessibility.Windows;
 using Mortise.ChromiumAccessibility.Extensions;
 using Mortise.ChromiumAccessibility.Puppeteer.Configurations;
@@ -32,6 +34,7 @@ internal static class Program
     {
         services.AddScoped<Form1>();
         services.AddSystemTextJsonSerializer();
+        services.AddSingleton<IHighlightRectangle, WindowsHighlightRectangle>();
         services.AddChromiumAccessible(option =>
         {
             option.AccessibleContext = new WindowsChromeAccessibleContext();

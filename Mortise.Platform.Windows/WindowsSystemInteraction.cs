@@ -7,6 +7,6 @@ public class WindowsSystemInteraction : ISystemInteraction
 {
     public IntPtr GetWindowHandle(Point point = default)
     {
-        return point.IsEmpty ? IntPtr.Zero : Window.Get(point);
+        return Window.GetTop(point);
     }
 }

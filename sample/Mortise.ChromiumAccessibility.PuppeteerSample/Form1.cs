@@ -1,8 +1,12 @@
-using Mortise.Accessibility.Abstractions;
+using System.Collections.Concurrent;
+using System.Diagnostics;
+using Mortise.Accessibility.Highlighter.Abstractions;
 using Mortise.BrowserAccessibility;
 using Mortise.ChromiumAccessibility.Puppeteer;
 using Mortise.ChromiumAccessibility.Puppeteer.Options;
+using Mortise.Platform;
 using Tenon.Infra.Windows.Form.Common;
+using Tenon.Infra.Windows.Win32.Hooks;
 using Tenon.Serialization.Abstractions;
 using Point = System.Drawing.Point;
 
@@ -10,19 +14,29 @@ namespace Mortise.ChromiumAccessibility.PuppeteerSample;
 
 public partial class Form1 : Form
 {
+    private static readonly object SyncRoot = new();
+    protected static readonly ManualResetEvent Mre = new(true);
     private readonly PuppeteerAccessible _accessible;
-
     private readonly Dictionary<string, Point> _elecFromPoints = new();
+    private readonly string[] _ignoreProcessNames;
     private readonly ISerializer _serializer;
-
+    private readonly ISystemInteraction _systemInteraction;
+    private readonly IHighlightRectangle _windowsHighlight;
+    protected readonly ConcurrentStack<MouseEventArgs> MouseDownQueue = new();
+    protected readonly ConcurrentStack<MouseEventArgs> MouseMoveQueue = new();
     private IBrowserAccessibleAction? _browser;
-
     private Point _elecfromPoint;
+    private bool _isLeftControl;
     private IPageAccessibleAction _page;
+    private bool _shutdown;
+    protected Thread? WorkerThread;
 
-    public Form1(ChromiumAccessible accessible, ISerializer serializer)
+    public Form1(ChromiumAccessible accessible, ISerializer serializer, IHighlightRectangle highlightRectangle,
+        ISystemInteraction systemInteraction)
     {
         _serializer = serializer ?? throw new ArgumentNullException(nameof(serializer));
+        _windowsHighlight = highlightRectangle;
+        _systemInteraction = systemInteraction;
         accessible = accessible ?? throw new ArgumentNullException(nameof(accessible));
         if (accessible is PuppeteerAccessible puppeteerAccessible)
             _accessible = puppeteerAccessible;
@@ -40,6 +54,7 @@ public partial class Form1 : Form
             X = 1425
         });
         _elecfromPoint = _elecFromPoints["http://www.baidu.com"];
+        _ignoreProcessNames = [Process.GetCurrentProcess().ProcessName];
     }
 
     private async void button1_Click(object sender, EventArgs e)
@@ -248,10 +263,145 @@ public partial class Form1 : Form
     {
         var activePage = await _browser.GetActivePageAsync();
         if (activePage == null)
-            AddLog($"get active page failed");
+            AddLog("get active page failed");
         else
-        {
             AddLog($"get active page:{activePage.Url}");
+    }
+
+    private void button18_Click(object sender, EventArgs e)
+    {
+        lock (SyncRoot)
+        {
+            _shutdown = true;
+            MouseHook.Install();
+            KeyboardHook.Install();
+            MouseHook.MouseMove += Hook_MouseMove;
+            MouseHook.LeftButtonDown += Hook_MouseDown;
+            MouseHook.RightButtonDown += Hook_MouseDown;
+            MouseHook.LeftButtonUp += Hook_ButtonUp;
+            MouseHook.RightButtonUp += Hook_ButtonUp;
+            KeyboardHook.KeyDown += Hook_KeyDown;
+            KeyboardHook.KeyUp += Hook_KeyUp;
+            if (WorkerThread == null)
+            {
+                WorkerThread = new Thread(ThreadProcedure)
+                {
+                    Priority = ThreadPriority.AboveNormal,
+                    IsBackground = true
+                };
+                WorkerThread.SetApartmentState(ApartmentState.STA);
+            }
+
+            WorkerThread.Start();
+            Mre.Set();
+        }
+    }
+
+    private void ThreadProcedure(object? obj)
+    {
+        var currentPosition = Cursor.Position;
+        MouseMoveQueue.Push(
+            new MouseEventArgs(MouseButtons.None, 0, currentPosition.X, currentPosition.Y, 0));
+        while (_shutdown)
+            try
+            {
+                Mre.WaitOne(); //µÈ´ýÐÅºÅ
+                //AccessibleComponent? element;
+                //if (MouseDownQueue.TryPop(out var ee))
+                //{
+                //    MouseMoveQueue.Clear();
+                //    MouseDownQueue.Clear();
+                //    if (ee.Location.IsEmpty)
+                //    {
+                //        _windowsHighlight.Hide();
+                //        continue;
+                //    }
+
+                //    if (_isLeftControl)
+                //    {
+                //        element = ElementFromPointAsync(ee.Location).ConfigureAwait(false).GetAwaiter().GetResult();
+                //        if (element is { BoundingRectangle.IsEmpty: false })
+                //        {
+                //            _windowsHighlight.SetLocation(element.BoundingRectangle, element.ControlType.ToString());
+                //            _accessible.Record(element.NativeElement);
+                //            var jsonString = _serializer.SerializeObject(_accessible);
+                //            AddLog($"capture element:{jsonString}");
+                //        }
+                //        else
+                //        {
+                //            _windowsHighlight.Hide();
+                //        }
+                //    }
+                //}
+
+                if (MouseMoveQueue.TryPop(out var e))
+                {
+                    MouseMoveQueue.Clear();
+                    if (e.Location.IsEmpty) continue;
+                    var handle = _systemInteraction.GetWindowHandle(e.Location);
+                    AddLog($"handle:{handle}");
+                    //element = ElementFromPointAsync(e.Location).ConfigureAwait(false).GetAwaiter().GetResult();
+                    //if (element == null || element.BoundingRectangle.IsEmpty)
+                    //{
+                    //    _windowsHighlight.Hide();
+                    //    continue;
+                    //}
+
+                    //_windowsHighlight.SetLocation(element.BoundingRectangle, element.ControlType.ToString());
+                }
+            }
+            catch
+            {
+                // ignored
+            }
+    }
+
+    private void Hook_ButtonUp(object? sender, MouseEventArgs e)
+    {
+        _isLeftControl = false;
+        MouseDownQueue.Clear();
+    }
+
+    private void Hook_KeyUp(object? sender, KeyEventArgs e)
+    {
+        _isLeftControl = false;
+        MouseDownQueue.Clear();
+    }
+
+    private void Hook_KeyDown(object? sender, KeyEventArgs e)
+    {
+        _isLeftControl = true;
+    }
+
+    private void Hook_MouseDown(object? sender, MouseEventArgs e)
+    {
+        MouseDownQueue.Push(e);
+    }
+
+    private void Hook_MouseMove(object? sender, MouseEventArgs e)
+    {
+        MouseMoveQueue.Push(e);
+    }
+
+    private void button19_Click(object sender, EventArgs e)
+    {
+        lock (SyncRoot)
+        {
+            _shutdown = false;
+            _windowsHighlight.Hide();
+            WorkerThread?.Interrupt();
+            WorkerThread = null;
+            MouseMoveQueue.Clear();
+            MouseDownQueue.Clear();
+            MouseHook.MouseMove -= Hook_MouseMove;
+            MouseHook.LeftButtonDown -= Hook_MouseDown;
+            MouseHook.RightButtonDown -= Hook_MouseDown;
+            MouseHook.LeftButtonUp -= Hook_ButtonUp;
+            MouseHook.RightButtonUp -= Hook_ButtonUp;
+            KeyboardHook.KeyDown -= Hook_KeyDown;
+            KeyboardHook.KeyUp -= Hook_KeyUp;
+            MouseHook.Uninstall();
+            KeyboardHook.Uninstall();
         }
     }
 }
