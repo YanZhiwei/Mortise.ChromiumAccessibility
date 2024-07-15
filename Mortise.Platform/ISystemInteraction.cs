@@ -1,4 +1,5 @@
-﻿using System.Drawing;
+﻿using System.Diagnostics;
+using System.Drawing;
 
 namespace Mortise.Platform;
 
@@ -10,4 +11,11 @@ public interface ISystemInteraction
     /// <param name="point">Point</param>
     /// <returns>窗口句柄</returns>
     public IntPtr GetWindowHandle(Point point = default);
+
+    /// <summary>
+    ///     根据坐标获取对应进程
+    /// </summary>
+    /// <param name="point">Point</param>
+    /// <returns>Process</returns>
+    public Process? GetProcess(Point point = default);
 }

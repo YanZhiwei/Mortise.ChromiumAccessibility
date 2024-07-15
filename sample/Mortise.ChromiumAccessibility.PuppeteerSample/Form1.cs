@@ -1,14 +1,16 @@
 using System.Collections.Concurrent;
-using System.Diagnostics;
+using Mortise.Accessibility.Abstractions;
 using Mortise.Accessibility.Highlighter.Abstractions;
 using Mortise.BrowserAccessibility;
 using Mortise.ChromiumAccessibility.Puppeteer;
 using Mortise.ChromiumAccessibility.Puppeteer.Options;
 using Mortise.Platform;
 using Tenon.Infra.Windows.Form.Common;
+using Tenon.Infra.Windows.Win32;
 using Tenon.Infra.Windows.Win32.Hooks;
 using Tenon.Serialization.Abstractions;
 using Point = System.Drawing.Point;
+using Process = System.Diagnostics.Process;
 
 namespace Mortise.ChromiumAccessibility.PuppeteerSample;
 
@@ -54,7 +56,7 @@ public partial class Form1 : Form
             X = 1425
         });
         _elecfromPoint = _elecFromPoints["http://www.baidu.com"];
-        _ignoreProcessNames = [Process.GetCurrentProcess().ProcessName];
+        _ignoreProcessNames = [Process.GetCurrentProcess().ProcessName, "devenv"];
     }
 
     private async void button1_Click(object sender, EventArgs e)
@@ -306,7 +308,7 @@ public partial class Form1 : Form
             try
             {
                 Mre.WaitOne(); //µÈ´ýÐÅºÅ
-                //AccessibleComponent? element;
+                AccessibleComponent? element;
                 //if (MouseDownQueue.TryPop(out var ee))
                 //{
                 //    MouseMoveQueue.Clear();
@@ -340,12 +342,12 @@ public partial class Form1 : Form
                     if (e.Location.IsEmpty) continue;
                     var handle = _systemInteraction.GetWindowHandle(e.Location);
                     AddLog($"handle:{handle}");
-                    //element = ElementFromPointAsync(e.Location).ConfigureAwait(false).GetAwaiter().GetResult();
-                    //if (element == null || element.BoundingRectangle.IsEmpty)
-                    //{
-                    //    _windowsHighlight.Hide();
-                    //    continue;
-                    //}
+                    element = ElementFromPointAsync(e.Location).ConfigureAwait(false).GetAwaiter().GetResult();
+                    if (element == null || element.BoundingRectangle.IsEmpty)
+                    {
+                        _windowsHighlight.Hide();
+                        continue;
+                    }
 
                     //_windowsHighlight.SetLocation(element.BoundingRectangle, element.ControlType.ToString());
                 }
@@ -354,6 +356,20 @@ public partial class Form1 : Form
             {
                 // ignored
             }
+    }
+
+    private async Task<AccessibleComponent?> ElementFromPointAsync(Point location)
+    {
+        return await Task.Factory.StartNew(() =>
+        {
+            var hwNd = Window.Get(location);
+            if (hwNd == IntPtr.Zero) return null;
+            var higherProcessName = Process.GetProcessById((int)Window.GetProcessId(hwNd)).ProcessName;
+            if (_ignoreProcessNames.Contains(higherProcessName, StringComparer.OrdinalIgnoreCase))
+                return null;
+            var hoveredElement = _accessible.Detector.FromPoint(location);
+            return hoveredElement;
+        });
     }
 
     private void Hook_ButtonUp(object? sender, MouseEventArgs e)

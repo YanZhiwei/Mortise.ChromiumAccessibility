@@ -17,6 +17,7 @@ public static class ServiceCollectionExtension
         foreach (var serviceExtension in options.AccessibleOptions)
             serviceExtension.AddAccessible(services);
         services.AddSingleton<Accessible, ChromiumAccessible>();
+        services.AddSingleton<AccessibleDetector, ChromiumAccessibleDetector>();
         services.AddSingleton(options);
         if (options.AccessibleContext == null)
             throw new ArgumentNullException(nameof(options.AccessibleContext));
@@ -25,6 +26,7 @@ public static class ServiceCollectionExtension
         if (options.SystemInteraction == null)
             throw new ArgumentNullException(nameof(options.SystemInteraction));
         services.AddSingleton(options.SystemInteraction);
+
         services.AddAutoMapperSetup(typeof(AutoMapperProfile).Assembly);
         return services;
     }

@@ -15,14 +15,12 @@ namespace Mortise.ChromiumAccessibility.Puppeteer;
 public sealed class PuppeteerAccessible : ChromiumAccessible
 {
     private readonly ChromiumDescriptor _chromiumDescriptor;
-    private readonly ISystemInteraction _systemInteraction;
     private readonly IObjectMapper _mapper;
     private readonly ISerializer _serializer;
 
-    public PuppeteerAccessible(IBrowserAccessibleContext context, ISystemInteraction systemInteraction, IObjectMapper mapper, ISerializer serializer) :
-        base(context)
+    public PuppeteerAccessible(IBrowserAccessibleContext context, ISystemInteraction systemInteraction, IObjectMapper mapper, ISerializer serializer, IEnumerable<IChromiumAccessibleDetector> chromiumDetectors) :
+        base(systemInteraction, mapper, context, chromiumDetectors)
     {
-        _systemInteraction = systemInteraction;
         _mapper = mapper;
         _serializer = serializer;
         _chromiumDescriptor = context.GetDescriptor() as ChromiumDescriptor;
