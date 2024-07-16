@@ -22,7 +22,28 @@ public sealed class PuppeteerAccessibleDetector : IChromiumAccessibleDetector
             return new ChromiumAccessibleComponent
             {
                 Id = process.ProcessName,
-                BoundingRectangle = new Rectangle(boundingRectangle.X, renderingBoundingRectangle.Y, boundingRectangle.Width, menuBarHeight),
+                BoundingRectangle = boundingRectangle with { Height = menuBarHeight },
+                ControlType = AccessibleControlType.Header
+            };
+        }
+
+        return null;
+    }
+
+    public async Task<ChromiumAccessibleComponent> FromHoveredElementAsync(ChromiumAccessible chromiumAccessible, Point location, Process process)
+    {
+        var runningBrowsers = chromiumAccessible.GetBrowsers();
+        var targetBrowser = runningBrowsers.FirstOrDefault(c => c.IsConnected && c.Process.Id == process.Id);
+        if (targetBrowser != null)
+        {
+            var activePage =await targetBrowser.GetActivePageAsync();
+            var boundingRectangle = chromiumAccessible.Context.GetBoundingRectangle();
+            var renderingBoundingRectangle = chromiumAccessible.Context.GetRenderingBoundingRectangle();
+            var menuBarHeight = boundingRectangle.Height - renderingBoundingRectangle.Height;
+            return new ChromiumAccessibleComponent
+            {
+                Id = process.ProcessName,
+                BoundingRectangle = boundingRectangle with { Height = menuBarHeight },
                 ControlType = AccessibleControlType.Header
             };
         }

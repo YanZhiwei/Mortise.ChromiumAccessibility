@@ -360,16 +360,13 @@ public partial class Form1 : Form
 
     private async Task<AccessibleComponent?> ElementFromPointAsync(Point location)
     {
-        return await Task.Factory.StartNew(() =>
-        {
-            var hwNd = Window.Get(location);
-            if (hwNd == IntPtr.Zero) return null;
-            var higherProcessName = Process.GetProcessById((int)Window.GetProcessId(hwNd)).ProcessName;
-            if (_ignoreProcessNames.Contains(higherProcessName, StringComparer.OrdinalIgnoreCase))
-                return null;
-            var hoveredElement = _accessible.Detector.FromPoint(location);
-            return hoveredElement;
-        });
+        var hwNd = Window.Get(location);
+        if (hwNd == IntPtr.Zero) return null;
+        var higherProcessName = Process.GetProcessById((int)Window.GetProcessId(hwNd)).ProcessName;
+        if (_ignoreProcessNames.Contains(higherProcessName, StringComparer.OrdinalIgnoreCase))
+            return null;
+        var hoveredElement = await _accessible.Detector.FromPointAsync(location);
+        return hoveredElement;
     }
 
     private void Hook_ButtonUp(object? sender, MouseEventArgs e)

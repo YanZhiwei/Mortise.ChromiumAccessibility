@@ -8,13 +8,14 @@ namespace Mortise.ChromiumAccessibility;
 
 public class ChromiumAccessibleDetector : AccessibleDetector
 {
-    private readonly BrowserDescriptor _descriptor;
     private readonly ChromiumAccessible _chromiumAccessible;
+    private readonly BrowserDescriptor _descriptor;
     private readonly ISystemInteraction _systemInteraction;
     public readonly Dictionary<string, IChromiumAccessibleDetector> DetectorProviders;
     protected readonly IObjectMapper Mapper;
 
-    public ChromiumAccessibleDetector(ChromiumAccessible chromiumAccessible, ISystemInteraction systemInteraction, IObjectMapper mapper,
+    public ChromiumAccessibleDetector(ChromiumAccessible chromiumAccessible, ISystemInteraction systemInteraction,
+        IObjectMapper mapper,
         IEnumerable<IChromiumAccessibleDetector> detectorProviders, BrowserDescriptor descriptor)
     {
         _chromiumAccessible = chromiumAccessible;
@@ -40,6 +41,21 @@ public class ChromiumAccessibleDetector : AccessibleDetector
         if (string.IsNullOrEmpty(detectorKey))
             return null;
         return DetectorProviders[detectorKey]?.FromHoveredElement(_chromiumAccessible, location, runningProcess);
+    }
+
+    public override async Task<AccessibleComponent?> FromPointAsync(Point location)
+    {
+        var runningProcess = _systemInteraction.GetProcess(location);
+        if (runningProcess == null) return null;
+        var processName = runningProcess.ProcessName;
+
+        var detectorKey =
+            DetectorProviders?.Keys?.FirstOrDefault(c =>
+                c.Contains(processName, StringComparison.OrdinalIgnoreCase));
+        if (string.IsNullOrEmpty(detectorKey))
+            return null;
+        return await DetectorProviders[detectorKey]
+            ?.FromHoveredElementAsync(_chromiumAccessible, location, runningProcess);
     }
 
     public override AccessibleComponent? DtoAccessibleComponent(object element, Accessible? accessibility = null)
