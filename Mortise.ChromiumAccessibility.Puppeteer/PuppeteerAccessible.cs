@@ -1,5 +1,4 @@
-﻿using System.Collections.Concurrent;
-using Mortise.BrowserAccessibility;
+﻿using Mortise.BrowserAccessibility;
 using Mortise.ChromiumAccessibility.Puppeteer.Extensions;
 using Mortise.ChromiumAccessibility.Puppeteer.Options;
 using Mortise.Platform;
@@ -7,7 +6,6 @@ using PuppeteerSharp;
 using Tenon.Mapper.Abstractions;
 using Tenon.Serialization.Abstractions;
 using LaunchOptions = Mortise.BrowserAccessibility.Options.LaunchOptions;
-using Point = System.Drawing.Point;
 
 namespace Mortise.ChromiumAccessibility.Puppeteer;
 
@@ -18,7 +16,8 @@ public sealed class PuppeteerAccessible : ChromiumAccessible
     private readonly IObjectMapper _mapper;
     private readonly ISerializer _serializer;
 
-    public PuppeteerAccessible(IBrowserAccessibleContext context, ISystemInteraction systemInteraction, IObjectMapper mapper, ISerializer serializer, IEnumerable<IChromiumAccessibleDetector> chromiumDetectors) :
+    public PuppeteerAccessible(IBrowserAccessibleContext context, ISystemInteraction systemInteraction,
+        IObjectMapper mapper, ISerializer serializer, IEnumerable<IChromiumAccessibleDetector> chromiumDetectors) :
         base(systemInteraction, mapper, context, chromiumDetectors)
     {
         _mapper = mapper;
@@ -27,8 +26,6 @@ public sealed class PuppeteerAccessible : ChromiumAccessible
         if (_chromiumDescriptor == null)
             throw new ArgumentNullException(nameof(ChromiumDescriptor));
     }
-
-    public ConcurrentDictionary<ChromiumBranch, List<IBrowserAccessibleAction>> BrowserAccessible { get; } = new();
 
     public override async Task<IBrowserAccessibleAction?> LaunchAsync(LaunchOptions options, int timeoutSeconds = 30)
     {
@@ -46,7 +43,7 @@ public sealed class PuppeteerAccessible : ChromiumAccessible
         }).ConfigureAwait(false);
         var puppeteerBrowser = new PuppeteerBrowserAccessible(browser, _chromiumDescriptor, _mapper, _serializer);
         browser.Closed += Browser_Closed;
-        BrowserAccessible.AddOrUpdate(_chromiumDescriptor.Branch, [puppeteerBrowser], (key, oldValue) =>
+        Browsers.AddOrUpdate(_chromiumDescriptor.Branch, [puppeteerBrowser], (key, oldValue) =>
         {
             oldValue.Add(puppeteerBrowser);
             return oldValue;
@@ -61,7 +58,7 @@ public sealed class PuppeteerAccessible : ChromiumAccessible
         {
             var keyId = browser.GetKeyId();
             browser.Closed -= Browser_Closed;
-            if (BrowserAccessible.TryGetValue(_chromiumDescriptor.Branch, out var browserAccessibles))
+            if (Browsers.TryGetValue(_chromiumDescriptor.Branch, out var browserAccessibles))
             {
                 if (!(browserAccessibles?.Any() ?? false)) return;
                 var browserAccessible = browserAccessibles.FirstOrDefault(c => c.UniqueId == keyId);
@@ -69,10 +66,5 @@ public sealed class PuppeteerAccessible : ChromiumAccessible
                     browserAccessibles.Remove(browserAccessible);
             }
         }
-    }
-
-    public override Task<IPageAccessibleAction> AttachTo(Point location, string process)
-    {
-        return base.AttachTo(location, process);
     }
 }

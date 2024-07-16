@@ -349,7 +349,7 @@ public partial class Form1 : Form
                         continue;
                     }
 
-                    //_windowsHighlight.SetLocation(element.BoundingRectangle, element.ControlType.ToString());
+                    _windowsHighlight.SetLocation(element.BoundingRectangle, element.ControlType.ToString());
                 }
             }
             catch

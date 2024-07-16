@@ -1,4 +1,5 @@
-﻿using System.Drawing;
+﻿using System.Collections.Concurrent;
+using System.Drawing;
 using Mortise.Accessibility.Abstractions;
 using Mortise.BrowserAccessibility;
 using Mortise.BrowserAccessibility.Options;
@@ -10,18 +11,26 @@ namespace Mortise.ChromiumAccessibility;
 [Serializable]
 public class ChromiumAccessible : BrowserAccessible
 {
-    public readonly ISystemInteraction SystemInteraction;
     public readonly ChromiumAccessibleDetector NativeDetector;
-    public ChromiumAccessible(ISystemInteraction systemInteraction, IObjectMapper mapper, IBrowserAccessibleContext context, IEnumerable<IChromiumAccessibleDetector> chromiumDetectors) : base(context)
+    public readonly ISystemInteraction SystemInteraction;
+
+    public ChromiumAccessible(ISystemInteraction systemInteraction, IObjectMapper mapper,
+        IBrowserAccessibleContext context, IEnumerable<IChromiumAccessibleDetector> chromiumDetectors) : base(context)
     {
         Descriptor = new ChromiumDescriptor();
         SystemInteraction = systemInteraction ?? throw new ArgumentNullException(nameof(systemInteraction));
-        Detector = new ChromiumAccessibleDetector(systemInteraction, mapper, chromiumDetectors, Descriptor);
+        Detector = new ChromiumAccessibleDetector(this, systemInteraction, mapper, chromiumDetectors, Descriptor);
         NativeDetector = (ChromiumAccessibleDetector)Detector;
         Engine = BrowserEngine.Chromium;
-      
+        Browsers = new ConcurrentDictionary<ChromiumBranch, List<IBrowserAccessibleAction>>();
     }
 
+    public ConcurrentDictionary<ChromiumBranch, List<IBrowserAccessibleAction>> Browsers { get; protected set; }
+
+    public virtual IEnumerable<IBrowserAccessibleAction> GetBrowsers()
+    {
+        return Browsers.SelectMany(c => c.Value).ToArray();
+    }
     public virtual async Task<IBrowserAccessibleAction?> LaunchAsync(LaunchOptions options, int timeoutSeconds = 30)
     {
         return await Task.FromResult<IBrowserAccessibleAction>(null);

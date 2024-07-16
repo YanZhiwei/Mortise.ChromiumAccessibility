@@ -1,5 +1,4 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using Mortise.Accessibility.Abstractions;
 using Mortise.BrowserAccessibility;
 using Mortise.ChromiumAccessibility.Configurations;
 using Tenon.Mapper.AutoMapper.Extensions;
@@ -16,7 +15,7 @@ internal class PuppeteerAccessibleOptionsExtension(ChromiumAccessibleOptions opt
     {
         services.AddAutoMapperSetup(typeof(AutoMapperProfile).Assembly);
         services.AddSystemTextJsonSerializer();
-        services.AddSingleton<AccessibleDetector, PuppeteerAccessibleDetector>();
+        services.AddSingleton<IChromiumAccessibleDetector, PuppeteerAccessibleDetector>();
         services.AddSingleton<ChromiumAccessible, PuppeteerAccessible>();
         services.AddSingleton<IBrowserAccessibleAction, PuppeteerBrowserAccessible>();
         services.AddSingleton<IPageAccessibleAction, PuppeteerPageAccessible>();

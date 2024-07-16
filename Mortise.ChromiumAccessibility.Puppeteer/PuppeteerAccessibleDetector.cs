@@ -1,17 +1,32 @@
-﻿using System.Drawing;
+﻿using System.Diagnostics;
+using System.Drawing;
 using Mortise.Accessibility.Abstractions;
 
 namespace Mortise.ChromiumAccessibility.Puppeteer;
 
-public sealed class PuppeteerAccessibleDetector : AccessibleDetector
+public sealed class PuppeteerAccessibleDetector : IChromiumAccessibleDetector
 {
-    public override AccessibleComponent? FromPoint(Point location)
-    {
-        throw new NotImplementedException();
-    }
+    public IAccessibleDescriptor Descriptor { get; } = new ChromiumDescriptor();
 
-    public override AccessibleComponent? DtoAccessibleComponent(object element, Accessible? accessibility = null)
+    public ChromiumAccessibleComponent FromHoveredElement(ChromiumAccessible chromiumAccessible, Point location,
+        Process process)
     {
-        throw new NotImplementedException();
+        var runningBrowsers = chromiumAccessible.GetBrowsers();
+        var targetBrowser = runningBrowsers.FirstOrDefault(c => c.IsConnected && c.Process.Id == process.Id);
+        if (targetBrowser != null)
+        {
+            var activePage = targetBrowser.GetActivePageAsync().GetAwaiter().GetResult();
+            var boundingRectangle = chromiumAccessible.Context.GetBoundingRectangle();
+            var renderingBoundingRectangle = chromiumAccessible.Context.GetRenderingBoundingRectangle();
+            var menuBarHeight = boundingRectangle.Height - renderingBoundingRectangle.Height;
+            return new ChromiumAccessibleComponent
+            {
+                Id = process.ProcessName,
+                BoundingRectangle = new Rectangle(boundingRectangle.X, renderingBoundingRectangle.Y, boundingRectangle.Width, menuBarHeight),
+                ControlType = AccessibleControlType.Header
+            };
+        }
+
+        return null;
     }
 }

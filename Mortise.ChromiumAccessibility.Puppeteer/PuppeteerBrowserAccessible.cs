@@ -1,5 +1,4 @@
 ﻿using System.Diagnostics;
-using AutoMapper;
 using Mortise.BrowserAccessibility;
 using Mortise.ChromiumAccessibility.Puppeteer.Extensions;
 using PuppeteerSharp;
@@ -15,7 +14,8 @@ public sealed class PuppeteerBrowserAccessible : IBrowserAccessibleAction
     private readonly IObjectMapper _mapper;
     private readonly ISerializer _serializer;
 
-    public PuppeteerBrowserAccessible(IBrowser browser, ChromiumDescriptor descriptor, IObjectMapper mapper, ISerializer serializer)
+    public PuppeteerBrowserAccessible(IBrowser browser, ChromiumDescriptor descriptor, IObjectMapper mapper,
+        ISerializer serializer)
     {
         _browser = browser ?? throw new ArgumentNullException(nameof(browser));
         _descriptor = descriptor;
