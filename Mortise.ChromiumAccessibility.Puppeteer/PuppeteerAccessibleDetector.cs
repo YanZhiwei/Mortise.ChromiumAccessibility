@@ -19,9 +19,10 @@ public sealed class PuppeteerAccessibleDetector : IChromiumAccessibleDetector
             var boundingRectangle = chromiumAccessible.Context.GetBoundingRectangle();
             var renderingBoundingRectangle = chromiumAccessible.Context.GetRenderingBoundingRectangle();
             var menuBarHeight = boundingRectangle.Height - renderingBoundingRectangle.Height;
+            var actual = activePage.ElementFromPoint(new Point(boundingRectangle.X, boundingRectangle.Y - menuBarHeight));
             return new ChromiumAccessibleComponent
             {
-                Id = process.ProcessName,
+                Id = activePage.Url,
                 BoundingRectangle = boundingRectangle with { Height = menuBarHeight },
                 ControlType = AccessibleControlType.Header
             };
@@ -36,7 +37,7 @@ public sealed class PuppeteerAccessibleDetector : IChromiumAccessibleDetector
         var targetBrowser = runningBrowsers.FirstOrDefault(c => c.IsConnected && c.Process.Id == process.Id);
         if (targetBrowser != null)
         {
-            var activePage =await targetBrowser.GetActivePageAsync();
+            var activePage = await targetBrowser.GetActivePageAsync();
             var boundingRectangle = chromiumAccessible.Context.GetBoundingRectangle();
             var renderingBoundingRectangle = chromiumAccessible.Context.GetRenderingBoundingRectangle();
             var menuBarHeight = boundingRectangle.Height - renderingBoundingRectangle.Height;

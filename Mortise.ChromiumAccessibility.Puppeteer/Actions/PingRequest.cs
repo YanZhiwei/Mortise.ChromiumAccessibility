@@ -2,21 +2,12 @@
 
 namespace Mortise.ChromiumAccessibility.Puppeteer.Actions;
 
-public class PingRequest : PuppeteerRequest<string>
+public class PingRequest(IPageAccessibleAction pageAccessible) : PuppeteerRequest<string>(pageAccessible)
 {
-    private readonly PuppeteerPageAccessible _pageAccessible;
-
-    public PingRequest(IPageAccessibleAction pageAccessible) : base(pageAccessible)
-    {
-        if (pageAccessible is not PuppeteerPageAccessible puppeteerPage)
-            throw new NotSupportedException(nameof(pageAccessible));
-        _pageAccessible = puppeteerPage;
-    }
-
     protected override async Task<Response<string>> EvaluateAsync(IFunction function)
     {
         var script = function.ToString();
-        return await _pageAccessible.NativePage.EvaluateFunctionAsync<Response<string>>(script);
+        return await NativePageAccessible.NativePage.EvaluateFunctionAsync<Response<string>>(script);
     }
 
 
