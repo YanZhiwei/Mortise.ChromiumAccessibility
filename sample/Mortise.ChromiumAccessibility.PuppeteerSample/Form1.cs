@@ -2,6 +2,7 @@ using System.Collections.Concurrent;
 using Mortise.Accessibility.Abstractions;
 using Mortise.Accessibility.Highlighter.Abstractions;
 using Mortise.BrowserAccessibility;
+using Mortise.BrowserAccessibility.Models;
 using Mortise.ChromiumAccessibility.Puppeteer;
 using Mortise.ChromiumAccessibility.Puppeteer.Options;
 using Mortise.Platform;
@@ -27,7 +28,7 @@ public partial class Form1 : Form
     protected readonly ConcurrentStack<MouseEventArgs> MouseDownQueue = new();
     protected readonly ConcurrentStack<MouseEventArgs> MouseMoveQueue = new();
     private IBrowserAccessibleAction? _browser;
-    private Point _elecfromPoint;
+    private readonly Point _elecfromPoint;
     private bool _isLeftControl;
     private IPageAccessibleAction _page;
     private bool _shutdown;
@@ -47,8 +48,8 @@ public partial class Form1 : Form
         InitializeComponent();
         _elecFromPoints.Add("http://www.baidu.com", new Point
         {
-            Y = 335,
-            X = 1200
+            Y = 239,
+            X = 904
         });
         _elecFromPoints.Add("https://seleniumbase.io/w3schools/iframes", new Point
         {
@@ -194,39 +195,28 @@ public partial class Form1 : Form
         //}
     }
 
-    private void button13_Click(object sender, EventArgs e)
+    private async void button13_Click(object sender, EventArgs e)
     {
-        //try
-        //{
-        //    var result = _page.EvaluateFunctionAsync(new PluginPerformRequest<Point>
-        //    {
-        //        FunctionName = "elementFromPoint",
-        //        FunctionParameter = _elecfromPoint
-        //    }).ConfigureAwait(false).GetAwaiter().GetResult();
-        //    this.textBox1.UIBeginThread(txt => txt.Text = result["result"].ToString());
-        //    AddLog($"elementFromPoint Result: {result}");
-        //}
-        //catch (Exception ex)
-        //{
-        //    AddLog($"elementFromPoint failed,error: {ex.Message}");
-        //}
+        try
+        {
+            var result = await _page.ElementFromPointAsync(_elecfromPoint);
+            textBox1.UIBeginThread(txt => txt.Text = result.ToString());
+            AddLog($"elementFromPoint Result: {result}");
+        }
+        catch (Exception ex)
+        {
+            AddLog($"elementFromPoint failed,error: {ex.Message}");
+        }
     }
 
     private void button14_Click(object sender, EventArgs e)
     {
-        //try
-        //{
-        //    var result = _page.EvaluateFunctionAsync(new PluginPerformRequest<string>
-        //    {
-        //        FunctionName = "getElementRect",
-        //        FunctionParameter = this.textBox1.Text.Trim()
-        //    }).ConfigureAwait(false).GetAwaiter().GetResult();
-        //    AddLog($"getElementRect Result: {result}");
-        //}
-        //catch (Exception ex)
-        //{
-        //    AddLog($"getElementRect failed,error: {ex.Message}");
-        //}
+        var json = _serializer.SerializeObject(new PingResponse
+        {
+            Frame = null,
+            Result = "hello world"
+        });
+        AddLog(json);
     }
 
     private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)

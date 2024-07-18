@@ -1,4 +1,5 @@
 ﻿using Mortise.BrowserAccessibility;
+using Mortise.BrowserAccessibility.Models;
 using Mortise.BrowserAccessibility.Options;
 using Mortise.ChromiumAccessibility.Puppeteer.Actions;
 using Mortise.ChromiumAccessibility.Puppeteer.Extensions;
@@ -76,8 +77,15 @@ public sealed class PuppeteerPageAccessible(IBrowser browser, IPage page, IObjec
         return request.Result == "hello world";
     }
 
-    public async Task ElementFromPoint(Point location)
+    public async Task<DomRect> ElementFromPointAsync(Point location)
     {
-        await Task.CompletedTask;
+        var request = new ElementFromPointRequest(this);
+        await request.ExecuteAsync(new JsFunction
+        {
+            Name = "elementFromPoint",
+            Parameter = location
+        });
+       
+        return request?.Response?.Result ?? null;
     }
 }

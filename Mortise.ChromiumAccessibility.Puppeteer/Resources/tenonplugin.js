@@ -19,6 +19,7 @@ window.tenon_pluginsMap = {
     return result;
   },
   elementFromPoint: function (point) {
+    console.log("Plugin called with parameter: " + point.x + ", " + point.y);
     // 边界情况处理
     if (
       !point ||
@@ -26,7 +27,12 @@ window.tenon_pluginsMap = {
       !("x" in point) ||
       !("y" in point)
     ) {
-      throw new Error("Invalid point object");
+      return {
+        Frame: null,
+        Result: null,
+        Ok: false,
+        IsNavigationRequest: false,
+      };
     }
 
     let { x: offsetX, y: offsetY } = point;
@@ -58,7 +64,12 @@ window.tenon_pluginsMap = {
     }
 
     if (foundElem == null) {
-      return -1;
+      return {
+        Frame: null,
+        Result: null,
+        Ok: false,
+        IsNavigationRequest: false,
+      };
     }
     if (foundElem && lastFrame) {
       const elemRect = foundElem.getBoundingClientRect();
@@ -74,7 +85,20 @@ window.tenon_pluginsMap = {
     let customId = window.tenon_pluginsMap.setCustomId(foundElem);
     var iframestack = [];
     iframestack.push(1);
-    return new elementFromPointResult(customId, iframestack);
+    const foundElemRect = foundElem.getBoundingClientRect();
+    console.log("foundElemRect " + foundElemRect.width);
+    //return new elementFromPointResult(customId, iframestack);
+    return {
+      Frame: null,
+      Result: {
+        x: foundElemRect.x,
+        y: foundElemRect.y,
+        height: foundElemRect.height,
+        width: foundElemRect.width,
+      },
+      Ok: true,
+      IsNavigationRequest: false,
+    };
   },
   getElementRect: function (customId) {
     const elem = window.document.querySelector('[customid="' + customId + '"]');

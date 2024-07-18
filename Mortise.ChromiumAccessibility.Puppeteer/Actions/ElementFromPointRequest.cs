@@ -1,16 +1,19 @@
 ﻿using System.Drawing;
 using Mortise.BrowserAccessibility;
+using Mortise.BrowserAccessibility.Models;
 
 namespace Mortise.ChromiumAccessibility.Puppeteer.Actions;
 
-public class ElementFromPointRequest(IPageAccessibleAction pageAccessible) : PuppeteerRequest<Point>(pageAccessible)
+public class ElementFromPointRequest(IPageAccessibleAction pageAccessible) : PuppeteerRequest<DomRect>(pageAccessible)
 {
-    protected override Task<Response<Point>> EvaluateAsync(IFunction function)
+    protected override async Task<Response<DomRect>> EvaluateAsync(IFunction function)
     {
-        throw new NotImplementedException();
+        var script = function.ToString();
+        var debug = await NativePageAccessible.NativePage.EvaluateFunctionAsync(script);
+        return await NativePageAccessible.NativePage.EvaluateFunctionAsync<Response<DomRect>>(script);
     }
 
-    protected override Task<Response<Point>> ContinueEvaluateAsync(Frame iframe)
+    protected override Task<Response<DomRect>> ContinueEvaluateAsync(Frame iframe)
     {
         throw new NotImplementedException();
     }
