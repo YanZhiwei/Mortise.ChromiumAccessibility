@@ -200,7 +200,7 @@ public partial class Form1 : Form
         try
         {
             var result = await _page.ElementFromPointAsync(_elecfromPoint);
-            textBox1.UIBeginThread(txt => txt.Text = result.ToString());
+            textBox1.UIBeginThread(txt => txt.Text = _serializer.SerializeObject(result));
             AddLog($"elementFromPoint Result: {result}");
         }
         catch (Exception ex)

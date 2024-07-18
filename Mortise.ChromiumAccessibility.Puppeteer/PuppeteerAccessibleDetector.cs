@@ -19,12 +19,13 @@ public sealed class PuppeteerAccessibleDetector : IChromiumAccessibleDetector
             var boundingRectangle = chromiumAccessible.Context.GetBoundingRectangle();
             var renderingBoundingRectangle = chromiumAccessible.Context.GetRenderingBoundingRectangle();
             var menuBarHeight = boundingRectangle.Height - renderingBoundingRectangle.Height;
-            var domRect = activePage
+            var domRectResult = activePage
                 .ElementFromPointAsync(new Point(boundingRectangle.X, boundingRectangle.Y - menuBarHeight)).GetAwaiter()
                 .GetResult();
-            var domRectangle = domRect == null
+            var domRectangle = domRectResult.Ok == false || domRectResult.Result == null
                 ? boundingRectangle
-                : new Rectangle(domRect.X, domRect.Y, domRect.Width, domRect.Height);
+                : new Rectangle(domRectResult.Result.X, domRectResult.Result.Y, domRectResult.Result.Width,
+                    domRectResult.Result.Height);
             return new ChromiumAccessibleComponent
             {
                 Id = activePage.Url,
@@ -47,11 +48,12 @@ public sealed class PuppeteerAccessibleDetector : IChromiumAccessibleDetector
             var boundingRectangle = chromiumAccessible.Context.GetBoundingRectangle();
             var renderingBoundingRectangle = chromiumAccessible.Context.GetRenderingBoundingRectangle();
             var menuBarHeight = boundingRectangle.Height - renderingBoundingRectangle.Height;
-            var domRect = await activePage
+            var domRectResult = await activePage
                 .ElementFromPointAsync(location with { Y = location.Y - menuBarHeight });
-            var domRectangle = domRect == null
+            var domRectangle = domRectResult.Ok == false || domRectResult.Result == null
                 ? boundingRectangle
-                : new Rectangle(domRect.X, domRect.Y + menuBarHeight, domRect.Width, domRect.Height);
+                : new Rectangle(domRectResult.Result.X, domRectResult.Result.Y + menuBarHeight,
+                    domRectResult.Result.Width, domRectResult.Result.Height);
             return new ChromiumAccessibleComponent
             {
                 Id = process.ProcessName,
