@@ -1,4 +1,4 @@
-// import { elementFromPointResult } from "./result/elementFromPointResult";
+"use strict";
 
 class elementFromPointResult {
   constructor(customId, iframeIds) {
@@ -174,9 +174,8 @@ window.tenon_call_plugin = async function (pluginName, param) {
   } catch (error) {
     return {
       code: error.code || 500,
-      message: `Error calling ${pluginName}: ${error.message}; stack: ${
-        error.stack || ""
-      }`,
+      message: `Error calling ${pluginName}: ${error.message}; stack: ${error.stack || ""
+        }`,
     };
   }
 };
