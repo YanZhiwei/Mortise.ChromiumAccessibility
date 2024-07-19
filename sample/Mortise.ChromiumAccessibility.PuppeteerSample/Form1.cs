@@ -2,7 +2,6 @@ using System.Collections.Concurrent;
 using Mortise.Accessibility.Abstractions;
 using Mortise.Accessibility.Highlighter.Abstractions;
 using Mortise.BrowserAccessibility;
-using Mortise.BrowserAccessibility.Models;
 using Mortise.ChromiumAccessibility.Puppeteer;
 using Mortise.ChromiumAccessibility.Puppeteer.Options;
 using Mortise.Platform;
@@ -28,9 +27,9 @@ public partial class Form1 : Form
     protected readonly ConcurrentStack<MouseEventArgs> MouseDownQueue = new();
     protected readonly ConcurrentStack<MouseEventArgs> MouseMoveQueue = new();
     private IBrowserAccessibleAction? _browser;
-    private readonly Point _elecfromPoint;
+    private Point _eleFromPoint;
     private bool _isLeftControl;
-    private IPageAccessibleAction _page;
+    private IPageAccessibleAction? _page;
     private bool _shutdown;
     protected Thread? WorkerThread;
 
@@ -53,10 +52,10 @@ public partial class Form1 : Form
         });
         _elecFromPoints.Add("https://seleniumbase.io/w3schools/iframes", new Point
         {
-            Y = 191,
-            X = 1425
+            Y = 236,
+            X = 1050
         });
-        _elecfromPoint = _elecFromPoints["http://www.baidu.com"];
+        _eleFromPoint = _elecFromPoints["http://www.baidu.com"];
         _ignoreProcessNames = [Process.GetCurrentProcess().ProcessName, "devenv"];
     }
 
@@ -199,9 +198,8 @@ public partial class Form1 : Form
     {
         try
         {
-            var result = await _page.ElementFromPointAsync(_elecfromPoint);
-            textBox1.UIBeginThread(txt => txt.Text = _serializer.SerializeObject(result));
-            AddLog($"elementFromPoint Result: {result}");
+            var result = await _page.ElementFromPointAsync(_eleFromPoint);
+            AddLog($"elementFromPoint Result: {_serializer.SerializeObject(result)}");
         }
         catch (Exception ex)
         {
@@ -219,15 +217,17 @@ public partial class Form1 : Form
         AddLog(json);
     }
 
-    private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+    private async void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
     {
-        //var comboBox = sender as ComboBox;
-        //var key = comboBox.SelectedItem?.ToString();
-        //if (key != null && _page != null)
-        //{
-        //    _page.GoToAsync(key).ConfigureAwait(false).GetAwaiter().GetResult();
-        //    _elecfromPoint = _elecFromPoints[key];
-        //}
+        if (sender is ComboBox comboBox)
+        {
+            var key = comboBox.SelectedItem?.ToString();
+            if (key != null && _page != null)
+            {
+                await _page.GotoAsync(key);
+                _eleFromPoint = _elecFromPoints[key];
+            }
+        }
     }
 
     private void Form1_Load(object sender, EventArgs e)
