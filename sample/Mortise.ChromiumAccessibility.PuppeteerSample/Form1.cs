@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Xml.Linq;
 using Mortise.Accessibility.Abstractions;
 using Mortise.Accessibility.Highlighter.Abstractions;
 using Mortise.BrowserAccessibility;
@@ -198,8 +199,14 @@ public partial class Form1 : Form
     {
         try
         {
-            var result = await _page.ElementFromPointAsync(_eleFromPoint);
-            AddLog($"elementFromPoint Result: {_serializer.SerializeObject(result)}");
+            _windowsHighlight.Hide();
+            var domRectResult = await _page.ElementFromPointAsync(_eleFromPoint);
+            var domRectangle = domRectResult?.Ok == false || domRectResult?.Result == null
+                ? Rectangle.Empty
+                : new Rectangle(domRectResult.Result.X, domRectResult.Result.Y - 139, domRectResult.Result.Width,
+                    domRectResult.Result.Height);
+            _windowsHighlight.SetLocation(domRectangle, "test");
+            AddLog($"elementFromPoint Result: {_serializer.SerializeObject(domRectangle)}");
         }
         catch (Exception ex)
         {
