@@ -88,6 +88,8 @@ window.tenon_pluginsMap = {
     const foundElemRect = foundElem.getBoundingClientRect();
     console.log("foundElemRect " + foundElemRect.width);
     //return new elementFromPointResult(customId, iframestack);
+    console.log("totalFrameOffset " + totalFrameOffset.x+" "+totalFrameOffset.y)
+
     return {
       Frame: null,
       Result: {
@@ -95,6 +97,8 @@ window.tenon_pluginsMap = {
         y: foundElemRect.y,
         height: foundElemRect.height,
         width: foundElemRect.width,
+        frameOffsetX: totalFrameOffset.x,
+        frameOffsetY: totalFrameOffset.y
       },
       Ok: true,
       IsNavigationRequest: false,
