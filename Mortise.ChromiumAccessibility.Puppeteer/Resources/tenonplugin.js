@@ -86,16 +86,17 @@ window.tenon_pluginsMap = {
     var iframestack = [];
     iframestack.push(1);
     const foundElemRect = foundElem.getBoundingClientRect();
-    console.log("foundElemRect " + foundElemRect.width+""+foundElemRect.height);
-    console.log("foundElemRect " + foundElemRect.x+""+foundElemRect.y);
+    console.log("foundElemRect " + foundElemRect.width + "" + foundElemRect.height);
+    console.log("foundElemRect " + foundElemRect.x + "" + foundElemRect.y);
     //return new elementFromPointResult(customId, iframestack);
-    console.log("totalFrameOffset " + totalFrameOffset.x+" "+totalFrameOffset.y)
-    // window.tenon_pluginsMap.drawRect(foundElemRect);
+    console.log("totalFrameOffset " + totalFrameOffset.x + " " + totalFrameOffset.y)
+    //const rect = new DOMRect(foundElemRect.x + totalFrameOffset.x, foundElemRect.y + totalFrameOffset.y, foundElemRect.width, foundElemRect.height);
+    //window.tenon_pluginsMap.drawRect(rect);
     return {
       Frame: null,
       Result: {
-        x: foundElemRect.left,
-        y: foundElemRect.top,
+         x: foundElemRect.x + totalFrameOffset.x,
+         y: foundElemRect.y + totalFrameOffset.y,
         height: foundElemRect.height,
         width: foundElemRect.width,
         frameOffsetX: totalFrameOffset.x,

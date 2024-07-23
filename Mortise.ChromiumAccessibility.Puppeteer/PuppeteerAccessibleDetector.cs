@@ -52,7 +52,7 @@ public sealed class PuppeteerAccessibleDetector : IChromiumAccessibleDetector
                 .ElementFromPointAsync(location with { Y = location.Y - menuBarHeight });
             var domRectangle = domRectResult?.Ok == false || domRectResult?.Result == null
                 ? boundingRectangle
-                : new Rectangle(domRectResult.Result.X + domRectResult.Result.FrameOffsetX, domRectResult.Result.Y + domRectResult.Result.FrameOffsetY, domRectResult.Result.Width,
+                : new Rectangle(domRectResult.Result.X, domRectResult.Result.Y + menuBarHeight, domRectResult.Result.Width,
                     domRectResult.Result.Height);
             return new ChromiumAccessibleComponent
             {
