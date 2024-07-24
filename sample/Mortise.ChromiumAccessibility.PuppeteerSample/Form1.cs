@@ -199,13 +199,13 @@ public partial class Form1 : Form
     {
         try
         {
-            //_windowsHighlight.Hide();
+            _windowsHighlight.Hide();
             var domRectResult = await _page.ElementFromPointAsync(_eleFromPoint);
             var domRectangle = domRectResult?.Ok == false || domRectResult?.Result == null
                 ? Rectangle.Empty
                 : new Rectangle(domRectResult.Result.X, domRectResult.Result.Y + 139, domRectResult.Result.Width,
                     domRectResult.Result.Height);
-            //_windowsHighlight.SetLocation(domRectangle, "test");
+            _windowsHighlight.SetLocation(domRectangle, "test");
             AddLog($"elementFromPoint Result: {_serializer.SerializeObject(domRectangle)}");
         }
         catch (Exception ex)

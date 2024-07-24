@@ -45,8 +45,12 @@ public sealed class PuppeteerAccessibleDetector : IChromiumAccessibleDetector
         if (targetBrowser != null)
         {
             var activePage = await targetBrowser.GetActivePageAsync();
+            if (activePage == null)
+                return null;
             var boundingRectangle = chromiumAccessible.Context.GetBoundingRectangle();
+            Debug.WriteLine($"boundingRectangle:{boundingRectangle.X},{boundingRectangle.Y},{boundingRectangle.Width},{boundingRectangle.Height}");
             var renderingBoundingRectangle = chromiumAccessible.Context.GetRenderingBoundingRectangle();
+            Debug.WriteLine($"renderingBoundingRectangle:{renderingBoundingRectangle.X},{renderingBoundingRectangle.Y},{renderingBoundingRectangle.Width},{renderingBoundingRectangle.Height}");
             var menuBarHeight = boundingRectangle.Height - renderingBoundingRectangle.Height;
             var domRectResult = await activePage
                 .ElementFromPointAsync(location with { Y = location.Y - menuBarHeight });
