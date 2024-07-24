@@ -100,7 +100,8 @@ window.tenon_pluginsMap = {
         height: foundElemRect.height,
         width: foundElemRect.width,
         frameOffsetX: totalFrameOffset.x,
-        frameOffsetY: totalFrameOffset.y
+        frameOffsetY: totalFrameOffset.y,
+        tagName: foundElem.tagName.toLowerCase()
       },
       Ok: true,
       IsNavigationRequest: false,

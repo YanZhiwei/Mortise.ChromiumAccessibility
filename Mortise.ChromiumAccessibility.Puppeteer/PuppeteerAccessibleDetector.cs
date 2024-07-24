@@ -1,6 +1,8 @@
 ﻿using System.Diagnostics;
 using System.Drawing;
 using Mortise.Accessibility.Abstractions;
+using Mortise.BrowserAccessibility;
+using Mortise.BrowserAccessibility.Models;
 
 namespace Mortise.ChromiumAccessibility.Puppeteer;
 
@@ -61,11 +63,96 @@ public sealed class PuppeteerAccessibleDetector : IChromiumAccessibleDetector
             return new ChromiumAccessibleComponent
             {
                 Id = process.ProcessName,
-                BoundingRectangle = domRectangle, //boundingRectangle with { Height = menuBarHeight },
-                ControlType = AccessibleControlType.Header
+                BoundingRectangle = domRectangle,
+                ControlType = GetControlType(domRectResult)
             };
         }
 
         return null;
+    }
+
+    private AccessibleControlType GetControlType(Response<DomRect>? domRectResult)
+    {
+        if (domRectResult?.Ok == false || domRectResult?.Result == null)
+            return AccessibleControlType.Unknown;
+        var tagName= domRectResult.Result.TagName;
+        if(string.IsNullOrEmpty(tagName))
+            return AccessibleControlType.Unknown;
+
+        return tagName.ToLower() switch
+        {
+            "a" => AccessibleControlType.Link,
+            "button" => AccessibleControlType.Button,
+            "input" => AccessibleControlType.Edit,
+            "img" => AccessibleControlType.Image,
+            "select" => AccessibleControlType.ComboBox,
+            "table" => AccessibleControlType.Table,
+            "td" => AccessibleControlType.TableCell,
+            "tr" => AccessibleControlType.TableRow,
+            "ul" => AccessibleControlType.List,
+            "li" => AccessibleControlType.ListItem,
+            "div" => AccessibleControlType.Group,
+            "span" => AccessibleControlType.Text,
+            "p" => AccessibleControlType.Paragraph,
+            //"h1" or "h2" or "h3" or "h4" or "h5" or "h6" => AccessibleControlType.Heading,
+            "form" => AccessibleControlType.Form,
+            "video" => AccessibleControlType.Video,
+            "audio" => AccessibleControlType.Audio,
+            "iframe" => AccessibleControlType.IFrame,
+            "canvas" => AccessibleControlType.Canvas,
+            "svg" => AccessibleControlType.Svg,
+            "textarea" => AccessibleControlType.Edit,
+            "option" => AccessibleControlType.ListItem,
+            "label" => AccessibleControlType.Label,
+            "menu" => AccessibleControlType.Menu,
+            "menuitem" => AccessibleControlType.MenuItem,
+            "menuitemcheckbox" => AccessibleControlType.CheckBox,
+            "menuitemradio" => AccessibleControlType.RadioButton,
+            "progress" => AccessibleControlType.ProgressBar,
+            //"meter" => AccessibleControlType.Meter,
+            "details" => AccessibleControlType.Group,
+            "summary" => AccessibleControlType.Group,
+            "dialog" => AccessibleControlType.Dialog,
+            "article" => AccessibleControlType.Article,
+            "aside" => AccessibleControlType.Aside,
+            "blockquote" => AccessibleControlType.BlockQuote,
+            "datalist" => AccessibleControlType.List,
+            "dl" => AccessibleControlType.DescriptionList,
+            "dt" => AccessibleControlType.DescriptionTerm,
+            "dd" => AccessibleControlType.DescriptionValue,
+            "figure" => AccessibleControlType.Figure,
+            "figcaption" => AccessibleControlType.Caption,
+            "footer" => AccessibleControlType.Footer,
+            "header" => AccessibleControlType.Header,
+            "main" => AccessibleControlType.Main,
+            "nav" => AccessibleControlType.Navigation,
+            "section" => AccessibleControlType.Section,
+            "time" => AccessibleControlType.Time,
+            "code" => AccessibleControlType.Code,
+            "pre" => AccessibleControlType.Pre,
+            "samp" => AccessibleControlType.Sample,
+            "kbd" => AccessibleControlType.Keyboard,
+            "var" => AccessibleControlType.Variable,
+            "q" => AccessibleControlType.Quote,
+            "cite" => AccessibleControlType.Citation,
+            "abbr" => AccessibleControlType.Abbreviation,
+            "b" => AccessibleControlType.Bold,
+            "i" => AccessibleControlType.Italic,
+            "u" => AccessibleControlType.Underline,
+            "strike" => AccessibleControlType.Strikethrough,
+            "s" => AccessibleControlType.Strikethrough,
+            "mark" => AccessibleControlType.Mark,
+            "small" => AccessibleControlType.Small,
+            "sub" => AccessibleControlType.Subscript,
+            "sup" => AccessibleControlType.Superscript,
+            "bdi" => AccessibleControlType.BidiIsolate,
+            "bdo" => AccessibleControlType.BidiOverride,
+            "wbr" => AccessibleControlType.LineBreak,
+            "br" => AccessibleControlType.LineBreak,
+            "optgroup" => AccessibleControlType.Group,
+            "legend" => AccessibleControlType.Legend,
+            "fieldset" => AccessibleControlType.Group,
+            _ => AccessibleControlType.Custom
+        };
     }
 }

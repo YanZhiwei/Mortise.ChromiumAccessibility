@@ -15,7 +15,7 @@
 	  <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="8.0.0" />
 	  <PackageReference Include="Microsoft.Extensions.Options" Version="8.0.2" />
 	  <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="8.0.0" />
-	  <PackageReference Include="PuppeteerSharp" Version="18.0.4" />
+	  <PackageReference Include="PuppeteerSharp" Version="18.0.5" />
 	  <PackageReference Include="Yitter.IdGenerator" Version="1.0.14" />
 	  <ProjectReference Include="..\Mortise.ChromiumAccessibility\Mortise.ChromiumAccessibility.csproj" />
   </ItemGroup>
