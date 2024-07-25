@@ -1,5 +1,4 @@
 using System.Collections.Concurrent;
-using System.Xml.Linq;
 using Mortise.Accessibility.Abstractions;
 using Mortise.Accessibility.Highlighter.Abstractions;
 using Mortise.BrowserAccessibility;
@@ -46,10 +45,15 @@ public partial class Form1 : Form
         else
             throw new NotSupportedException(nameof(accessible));
         InitializeComponent();
+        //_elecFromPoints.Add("http://www.baidu.com", new Point
+        //{
+        //    Y = 239,
+        //    X = 904
+        //});
         _elecFromPoints.Add("http://www.baidu.com", new Point
         {
-            Y = 239,
-            X = 904
+            Y = (700 - 293) / 2,
+            X = (-2088 + 2880) / 2
         });
         _elecFromPoints.Add("https://seleniumbase.io/w3schools/iframes", new Point
         {
@@ -203,8 +207,9 @@ public partial class Form1 : Form
             var domRectResult = await _page.ElementFromPointAsync(_eleFromPoint);
             var domRectangle = domRectResult?.Ok == false || domRectResult?.Result == null
                 ? Rectangle.Empty
-                : new Rectangle(domRectResult.Result.X, domRectResult.Result.Y + 139, domRectResult.Result.Width,
-                    domRectResult.Result.Height);
+                : new Rectangle(domRectResult.Result.X * 2 - 2880, domRectResult.Result.Y * 2 + 293,
+                    domRectResult.Result.Width * 2,
+                    domRectResult.Result.Height * 2);
             _windowsHighlight.SetLocation(domRectangle, "test");
             AddLog($"elementFromPoint Result: {_serializer.SerializeObject(domRectangle)}");
         }

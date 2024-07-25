@@ -54,12 +54,20 @@ public sealed class PuppeteerAccessibleDetector : IChromiumAccessibleDetector
             var renderingBoundingRectangle = chromiumAccessible.Context.GetPageRenderRectangle();
             Debug.WriteLine($"renderingBoundingRectangle:{renderingBoundingRectangle.X},{renderingBoundingRectangle.Y},{renderingBoundingRectangle.Width},{renderingBoundingRectangle.Height}");
             var menuBarHeight = boundingRectangle.Height - renderingBoundingRectangle.Height;
+            Debug.WriteLine($"menuBarHeight:{menuBarHeight}");
+            var locationX = location.X;
+            var locationY = (location.Y - menuBarHeight) / 2;
+            if (locationX < 0)
+                locationX = (locationX + 2800) / 2;
+            if (locationX > 2880)
+                locationX = (locationX - 2880) / 2;
+            Debug.WriteLine($"location:{locationX},{locationY}");
             var domRectResult = await activePage
-                .ElementFromPointAsync(location with { Y = location.Y - menuBarHeight });
+                .ElementFromPointAsync(location with { X = locationX, Y = locationY });
             var domRectangle = domRectResult?.Ok == false || domRectResult?.Result == null
                 ? boundingRectangle
-                : new Rectangle(domRectResult.Result.X, domRectResult.Result.Y + menuBarHeight, domRectResult.Result.Width,
-                    domRectResult.Result.Height);
+                : new Rectangle(domRectResult.Result.X * 2 - 2880, domRectResult.Result.Y * 2 + menuBarHeight, domRectResult.Result.Width * 2,
+                    domRectResult.Result.Height * 2);
             return new ChromiumAccessibleComponent
             {
                 Id = process.ProcessName,
@@ -75,8 +83,8 @@ public sealed class PuppeteerAccessibleDetector : IChromiumAccessibleDetector
     {
         if (domRectResult?.Ok == false || domRectResult?.Result == null)
             return AccessibleControlType.Unknown;
-        var tagName= domRectResult.Result.TagName;
-        if(string.IsNullOrEmpty(tagName))
+        var tagName = domRectResult.Result.TagName;
+        if (string.IsNullOrEmpty(tagName))
             return AccessibleControlType.Unknown;
 
         return tagName.ToLower() switch
