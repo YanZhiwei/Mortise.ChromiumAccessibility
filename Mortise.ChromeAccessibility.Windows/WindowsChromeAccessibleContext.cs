@@ -23,7 +23,7 @@ public sealed class WindowsChromeAccessibleContext : IBrowserAccessibleContext
         return rectangle ?? Rectangle.Empty;
     }
 
-    public Rectangle GetRenderingBoundingRectangle()
+    public Rectangle GetPageRenderRectangle()
     {
         var mainWindowHandle = GetMainWindowHandle();
         if (mainWindowHandle == IntPtr.Zero)

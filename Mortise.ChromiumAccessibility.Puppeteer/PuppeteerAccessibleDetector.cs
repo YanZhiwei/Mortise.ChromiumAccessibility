@@ -19,7 +19,7 @@ public sealed class PuppeteerAccessibleDetector : IChromiumAccessibleDetector
         {
             var activePage = targetBrowser.GetActivePageAsync().GetAwaiter().GetResult();
             var boundingRectangle = chromiumAccessible.Context.GetBoundingRectangle();
-            var renderingBoundingRectangle = chromiumAccessible.Context.GetRenderingBoundingRectangle();
+            var renderingBoundingRectangle = chromiumAccessible.Context.GetPageRenderRectangle();
             var menuBarHeight = boundingRectangle.Height - renderingBoundingRectangle.Height;
             var domRectResult = activePage
                 .ElementFromPointAsync(new Point(boundingRectangle.X, boundingRectangle.Y - menuBarHeight)).GetAwaiter()
@@ -51,7 +51,7 @@ public sealed class PuppeteerAccessibleDetector : IChromiumAccessibleDetector
                 return null;
             var boundingRectangle = chromiumAccessible.Context.GetBoundingRectangle();
             Debug.WriteLine($"boundingRectangle:{boundingRectangle.X},{boundingRectangle.Y},{boundingRectangle.Width},{boundingRectangle.Height}");
-            var renderingBoundingRectangle = chromiumAccessible.Context.GetRenderingBoundingRectangle();
+            var renderingBoundingRectangle = chromiumAccessible.Context.GetPageRenderRectangle();
             Debug.WriteLine($"renderingBoundingRectangle:{renderingBoundingRectangle.X},{renderingBoundingRectangle.Y},{renderingBoundingRectangle.Width},{renderingBoundingRectangle.Height}");
             var menuBarHeight = boundingRectangle.Height - renderingBoundingRectangle.Height;
             var domRectResult = await activePage
