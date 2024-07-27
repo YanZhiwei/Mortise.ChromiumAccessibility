@@ -419,6 +419,25 @@ public partial class Form1 : Form
             KeyboardHook.Uninstall();
         }
     }
+
+    private void button20_Click(object sender, EventArgs e)
+    {
+        //foreach (var screen in Screen.AllScreens)
+        //{
+        //    AddLog($"{screen.DeviceName} {screen.Bounds.Width}x{screen.Bounds.Height}");
+        //    AddLog($"{screen.Primary} {screen.WorkingArea.Width}x{screen.WorkingArea.Height}");
+        //    AddLog($"{screen.Bounds.Width}x{screen.Bounds.Height}");
+        //    float dpiX = screen.Bounds.Width / screen.WorkingArea.Width;
+        //    float dpiY = screen.Bounds.Height / screen.WorkingArea.Height;
+        //    AddLog($"{dpiX}x{dpiY}");
+        //}
+        var devices = DisplayMonitor.GetDisplayDevices();
+        foreach (var device in devices)
+        {
+            AddLog(Name + device.Name);
+            AddLog(device.ScaleX + "x" + device.ScaleY);
+        }
+    }
 }
 
 public sealed class PingResponse : Response<string>

@@ -3,11 +3,19 @@ using System.Drawing;
 using Mortise.Accessibility.Abstractions;
 using Mortise.BrowserAccessibility;
 using Mortise.BrowserAccessibility.Models;
+using Mortise.Platform;
 
 namespace Mortise.ChromiumAccessibility.Puppeteer;
 
 public sealed class PuppeteerAccessibleDetector : IChromiumAccessibleDetector
 {
+    private readonly ISystemInteraction _systemInteraction;
+
+    public PuppeteerAccessibleDetector(ISystemInteraction systemInteraction)
+    {
+        _systemInteraction = systemInteraction;
+    }
+
     public IAccessibleDescriptor Descriptor { get; } = new ChromiumDescriptor();
 
     public ChromiumAccessibleComponent FromHoveredElement(ChromiumAccessible chromiumAccessible, Point location,
@@ -26,7 +34,8 @@ public sealed class PuppeteerAccessibleDetector : IChromiumAccessibleDetector
                 .GetResult();
             var domRectangle = domRectResult.Ok == false || domRectResult.Result == null
                 ? boundingRectangle
-                : new Rectangle(domRectResult.Result.X + domRectResult.Result.FrameOffsetX, domRectResult.Result.Y + domRectResult.Result.FrameOffsetY, domRectResult.Result.Width,
+                : new Rectangle(domRectResult.Result.X + domRectResult.Result.FrameOffsetX,
+                    domRectResult.Result.Y + domRectResult.Result.FrameOffsetY, domRectResult.Result.Width,
                     domRectResult.Result.Height);
             return new ChromiumAccessibleComponent
             {
@@ -50,23 +59,28 @@ public sealed class PuppeteerAccessibleDetector : IChromiumAccessibleDetector
             if (activePage == null)
                 return null;
             var boundingRectangle = chromiumAccessible.Context.GetBoundingRectangle();
-            Debug.WriteLine($"boundingRectangle:{boundingRectangle.X},{boundingRectangle.Y},{boundingRectangle.Width},{boundingRectangle.Height}");
+            Debug.WriteLine(
+                $"boundingRectangle:{boundingRectangle.X},{boundingRectangle.Y},{boundingRectangle.Width},{boundingRectangle.Height}");
             var renderingBoundingRectangle = chromiumAccessible.Context.GetPageRenderRectangle();
-            Debug.WriteLine($"renderingBoundingRectangle:{renderingBoundingRectangle.X},{renderingBoundingRectangle.Y},{renderingBoundingRectangle.Width},{renderingBoundingRectangle.Height}");
+            Debug.WriteLine(
+                $"renderingBoundingRectangle:{renderingBoundingRectangle.X},{renderingBoundingRectangle.Y},{renderingBoundingRectangle.Width},{renderingBoundingRectangle.Height}");
             var menuBarHeight = boundingRectangle.Height - renderingBoundingRectangle.Height;
             Debug.WriteLine($"menuBarHeight:{menuBarHeight}");
-            var locationX = location.X;
-            var locationY = (location.Y - menuBarHeight) / 2;
-            if (locationX < 0)
-                locationX = (locationX + 2800) / 2;
-            if (locationX > 2880)
-                locationX = (locationX - 2880) / 2;
-            Debug.WriteLine($"location:{locationX},{locationY}");
+            var locationXX = location.X;
+            var locationYY = (location.Y - menuBarHeight) / 2;
+            if (locationXX < 0)
+                locationXX = (locationXX + 2800) / 2;
+            if (locationXX > 2880)
+                locationXX = (locationXX - 2880) / 2;
+            Debug.WriteLine($"location:{locationXX},{locationYY}");
+            var webPoint = _systemInteraction.ScreenPointToWebPoint(new Point(location.X, location.Y - menuBarHeight));
+            Debug.WriteLine($"location_New:{webPoint.X},{webPoint.Y}");
             var domRectResult = await activePage
-                .ElementFromPointAsync(location with { X = locationX, Y = locationY });
+                .ElementFromPointAsync(location with { X = webPoint.X, Y = webPoint.Y });
             var domRectangle = domRectResult?.Ok == false || domRectResult?.Result == null
                 ? boundingRectangle
-                : new Rectangle(domRectResult.Result.X * 2 - 2880, domRectResult.Result.Y * 2 + menuBarHeight, domRectResult.Result.Width * 2,
+                : new Rectangle(domRectResult.Result.X * 2 - 2880, domRectResult.Result.Y * 2 + menuBarHeight,
+                    domRectResult.Result.Width * 2,
                     domRectResult.Result.Height * 2);
             return new ChromiumAccessibleComponent
             {

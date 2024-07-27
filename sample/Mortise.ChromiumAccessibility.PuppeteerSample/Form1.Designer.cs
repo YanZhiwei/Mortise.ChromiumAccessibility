@@ -30,6 +30,7 @@
         {
             tabControl1 = new TabControl();
             tabPage1 = new TabPage();
+            button19 = new Button();
             button18 = new Button();
             button17 = new Button();
             numericUpDown2 = new NumericUpDown();
@@ -54,7 +55,7 @@
             button4 = new Button();
             button3 = new Button();
             listBox1 = new ListBox();
-            button19 = new Button();
+            button20 = new Button();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numericUpDown2).BeginInit();
@@ -74,6 +75,7 @@
             // 
             // tabPage1
             // 
+            tabPage1.Controls.Add(button20);
             tabPage1.Controls.Add(button19);
             tabPage1.Controls.Add(button18);
             tabPage1.Controls.Add(button17);
@@ -91,6 +93,16 @@
             tabPage1.TabIndex = 0;
             tabPage1.Text = "Browser ";
             tabPage1.UseVisualStyleBackColor = true;
+            // 
+            // button19
+            // 
+            button19.Location = new Point(126, 139);
+            button19.Name = "button19";
+            button19.Size = new Size(75, 23);
+            button19.TabIndex = 9;
+            button19.Text = "Stop";
+            button19.UseVisualStyleBackColor = true;
+            button19.Click += button19_Click;
             // 
             // button18
             // 
@@ -340,15 +352,15 @@
             listBox1.Size = new Size(792, 140);
             listBox1.TabIndex = 2;
             // 
-            // button19
+            // button20
             // 
-            button19.Location = new Point(126, 139);
-            button19.Name = "button19";
-            button19.Size = new Size(75, 23);
-            button19.TabIndex = 9;
-            button19.Text = "Stop";
-            button19.UseVisualStyleBackColor = true;
-            button19.Click += button19_Click;
+            button20.Location = new Point(226, 139);
+            button20.Name = "button20";
+            button20.Size = new Size(75, 23);
+            button20.TabIndex = 10;
+            button20.Text = "Screen";
+            button20.UseVisualStyleBackColor = true;
+            button20.Click += button20_Click;
             // 
             // Form1
             // 
@@ -399,5 +411,6 @@
         private Button button17;
         private Button button18;
         private Button button19;
+        private Button button20;
     }
 }

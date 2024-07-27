@@ -18,4 +18,8 @@ public interface ISystemInteraction
     /// <param name="point">Point</param>
     /// <returns>Process</returns>
     public Process? GetProcess(Point point = default);
+
+    public Point ScreenPointToWebPoint(Point point);
+
+    public Point WebPointToScreenPoint(Point point);
 }
