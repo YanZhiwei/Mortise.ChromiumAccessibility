@@ -1,7 +1,7 @@
-﻿using Mortise.BrowserAccessibility;
+﻿using Mortise.Browser.Platform;
+using Mortise.BrowserAccessibility;
 using Mortise.ChromiumAccessibility.Puppeteer.Extensions;
 using Mortise.ChromiumAccessibility.Puppeteer.Options;
-using Mortise.Platform;
 using PuppeteerSharp;
 using Tenon.Mapper.Abstractions;
 using Tenon.Serialization.Abstractions;

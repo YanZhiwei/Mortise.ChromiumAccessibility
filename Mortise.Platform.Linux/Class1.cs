@@ -1,4 +1,4 @@
-﻿namespace Mortise.Platform.Linux
+﻿namespace Mortise.Browser.Platform.Linux
 {
     public class Class1
     {

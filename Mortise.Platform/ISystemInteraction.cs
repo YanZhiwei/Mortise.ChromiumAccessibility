@@ -1,7 +1,8 @@
-﻿using System.Diagnostics;
+﻿using Mortise.BrowserAccessibility.Models;
+using System.Diagnostics;
 using System.Drawing;
 
-namespace Mortise.Platform;
+namespace Mortise.Browser.Platform;
 
 public interface ISystemInteraction
 {
@@ -19,7 +20,7 @@ public interface ISystemInteraction
     /// <returns>Process</returns>
     public Process? GetProcess(Point point = default);
 
-    public Point ScreenPointToWebPoint(Point point);
+    public Point ScreenPointToWebPoint(Point screenPoint);
 
-    public Point WebPointToScreenPoint(Point point);
+    public Rectangle WebPointToScreenRectangle(Point screenPoint, DomRect domRect);
 }

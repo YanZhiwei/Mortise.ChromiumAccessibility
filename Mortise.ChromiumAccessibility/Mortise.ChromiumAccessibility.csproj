@@ -29,7 +29,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Mortise.BrowserAccessibility\Mortise.BrowserAccessibility.csproj" />
-    <ProjectReference Include="..\Mortise.Platform\Mortise.Platform.csproj" />
+    <ProjectReference Include="..\Mortise.Platform\Mortise.Browser.Platform.csproj" />
   </ItemGroup>
 
   <ItemGroup>

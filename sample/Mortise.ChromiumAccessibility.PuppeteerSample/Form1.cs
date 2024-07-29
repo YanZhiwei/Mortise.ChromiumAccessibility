@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using Mortise.Accessibility.Abstractions;
 using Mortise.Accessibility.Highlighter.Abstractions;
+using Mortise.Browser.Platform;
 using Mortise.BrowserAccessibility;
 using Mortise.ChromiumAccessibility.Puppeteer;
 using Mortise.ChromiumAccessibility.Puppeteer.Options;

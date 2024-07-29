@@ -12,7 +12,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Mortise.Platform\Mortise.Platform.csproj" />
+    <ProjectReference Include="..\Mortise.Platform\Mortise.Browser.Platform.csproj" />
   </ItemGroup>
 
 </Project>

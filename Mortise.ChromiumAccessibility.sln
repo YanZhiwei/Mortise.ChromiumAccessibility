@@ -24,11 +24,11 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Samples", "Samples", "{2B75
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Mortise.ChromiumAccessibility.PuppeteerSample", "sample\Mortise.ChromiumAccessibility.PuppeteerSample\Mortise.ChromiumAccessibility.PuppeteerSample.csproj", "{0612DD37-944B-4158-9CFB-C5A5CF050195}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Mortise.Platform", "Mortise.Platform\Mortise.Platform.csproj", "{A0BC77EB-74C4-4760-AB67-7F33F05A38E4}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Mortise.Browser.Platform", "Mortise.Platform\Mortise.Browser.Platform.csproj", "{A0BC77EB-74C4-4760-AB67-7F33F05A38E4}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Mortise.Platform.Windows", "Mortise.Platform.Windows\Mortise.Platform.Windows.csproj", "{647FB8C6-3FCF-4EFD-84C3-F0B7DF81256B}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Mortise.Browser.Platform.Windows", "Mortise.Platform.Windows\Mortise.Browser.Platform.Windows.csproj", "{647FB8C6-3FCF-4EFD-84C3-F0B7DF81256B}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Mortise.Platform.Linux", "Mortise.Platform.Linux\Mortise.Platform.Linux.csproj", "{CA62BA48-EE27-4AF1-84D8-4B9D7E3AE1FC}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Mortise.Browser.Platform.Linux", "Mortise.Platform.Linux\Mortise.Browser.Platform.Linux.csproj", "{CA62BA48-EE27-4AF1-84D8-4B9D7E3AE1FC}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Mortise.BrowserAccessibilityTests", "test\Mortise.BrowserAccessibilityTests\Mortise.BrowserAccessibilityTests.csproj", "{E53FA781-9F65-4277-8F1B-45F93629A4AB}"
 EndProject

@@ -1,21 +1,14 @@
 ﻿using System.Diagnostics;
 using System.Drawing;
 using Mortise.Accessibility.Abstractions;
+using Mortise.Browser.Platform;
 using Mortise.BrowserAccessibility;
 using Mortise.BrowserAccessibility.Models;
-using Mortise.Platform;
 
 namespace Mortise.ChromiumAccessibility.Puppeteer;
 
-public sealed class PuppeteerAccessibleDetector : IChromiumAccessibleDetector
+public sealed class PuppeteerAccessibleDetector(ISystemInteraction systemInteraction) : IChromiumAccessibleDetector
 {
-    private readonly ISystemInteraction _systemInteraction;
-
-    public PuppeteerAccessibleDetector(ISystemInteraction systemInteraction)
-    {
-        _systemInteraction = systemInteraction;
-    }
-
     public IAccessibleDescriptor Descriptor { get; } = new ChromiumDescriptor();
 
     public ChromiumAccessibleComponent FromHoveredElement(ChromiumAccessible chromiumAccessible, Point location,
@@ -65,27 +58,19 @@ public sealed class PuppeteerAccessibleDetector : IChromiumAccessibleDetector
             Debug.WriteLine(
                 $"renderingBoundingRectangle:{renderingBoundingRectangle.X},{renderingBoundingRectangle.Y},{renderingBoundingRectangle.Width},{renderingBoundingRectangle.Height}");
             var menuBarHeight = boundingRectangle.Height - renderingBoundingRectangle.Height;
-            Debug.WriteLine($"menuBarHeight:{menuBarHeight}");
-            var locationXX = location.X;
-            var locationYY = (location.Y - menuBarHeight) / 2;
-            if (locationXX < 0)
-                locationXX = (locationXX + 2800) / 2;
-            if (locationXX > 2880)
-                locationXX = (locationXX - 2880) / 2;
-            Debug.WriteLine($"location:{locationXX},{locationYY}");
-            var webPoint = _systemInteraction.ScreenPointToWebPoint(new Point(location.X, location.Y - menuBarHeight));
+            Debug.WriteLine($"menuBarHeight:{menuBarHeight},point:{location.ToString()}");
+            var webPoint = systemInteraction.ScreenPointToWebPoint(location with { Y = location.Y - menuBarHeight });
             Debug.WriteLine($"location_New:{webPoint.X},{webPoint.Y}");
             var domRectResult = await activePage
                 .ElementFromPointAsync(location with { X = webPoint.X, Y = webPoint.Y });
-            var domRectangle = domRectResult?.Ok == false || domRectResult?.Result == null
+            var domRect = domRectResult?.Ok == false || domRectResult?.Result == null
                 ? boundingRectangle
-                : new Rectangle(domRectResult.Result.X * 2 - 2880, domRectResult.Result.Y * 2 + menuBarHeight,
-                    domRectResult.Result.Width * 2,
-                    domRectResult.Result.Height * 2);
+                : systemInteraction.WebPointToScreenRectangle(location, domRectResult.Result);
+            domRect.Y += menuBarHeight;
             return new ChromiumAccessibleComponent
             {
                 Id = process.ProcessName,
-                BoundingRectangle = domRectangle,
+                BoundingRectangle = domRect,
                 ControlType = GetControlType(domRectResult)
             };
         }
