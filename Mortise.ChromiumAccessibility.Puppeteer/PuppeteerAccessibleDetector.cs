@@ -2,8 +2,6 @@
 using System.Drawing;
 using Mortise.Accessibility.Abstractions;
 using Mortise.Browser.Platform;
-using Mortise.BrowserAccessibility;
-using Mortise.BrowserAccessibility.Models;
 
 namespace Mortise.ChromiumAccessibility.Puppeteer;
 
@@ -28,7 +26,8 @@ public sealed class PuppeteerAccessibleDetector(ISystemInteraction systemInterac
             var domRectangle = domRectResult.Ok == false || domRectResult.Result == null
                 ? boundingRectangle
                 : new Rectangle(domRectResult.Result.BoundingRect.X + domRectResult.Result.BoundingRect.FrameOffsetX,
-                    domRectResult.Result.BoundingRect.Y + domRectResult.Result.BoundingRect.FrameOffsetY, domRectResult.Result.BoundingRect.Width,
+                    domRectResult.Result.BoundingRect.Y + domRectResult.Result.BoundingRect.FrameOffsetY,
+                    domRectResult.Result.BoundingRect.Width,
                     domRectResult.Result.BoundingRect.Height);
             return new ChromiumAccessibleComponent
             {
@@ -89,26 +88,26 @@ public sealed class PuppeteerAccessibleDetector(ISystemInteraction systemInterac
         {
             "a" => AccessibleControlType.Link,
             "button" => AccessibleControlType.Button,
-            "input" => AccessibleControlType.Edit,
+            "input" => AccessibleControlType.Input,
             "img" => AccessibleControlType.Image,
             "select" => AccessibleControlType.ComboBox,
             "table" => AccessibleControlType.Table,
             "td" => AccessibleControlType.TableCell,
             "tr" => AccessibleControlType.TableRow,
-            "ul" => AccessibleControlType.List,
+            "ul" => AccessibleControlType.ListItem,
             "li" => AccessibleControlType.ListItem,
-            "div" => AccessibleControlType.Group,
-            "span" => AccessibleControlType.Text,
+            "div" => AccessibleControlType.Div,
+            "span" => AccessibleControlType.Span,
             "p" => AccessibleControlType.Paragraph,
-            //"h1" or "h2" or "h3" or "h4" or "h5" or "h6" => AccessibleControlType.Heading,
+            "h1" or "h2" or "h3" or "h4" or "h5" or "h6" => AccessibleControlType.Heading,
             "form" => AccessibleControlType.Form,
             "video" => AccessibleControlType.Video,
             "audio" => AccessibleControlType.Audio,
             "iframe" => AccessibleControlType.IFrame,
             "canvas" => AccessibleControlType.Canvas,
             "svg" => AccessibleControlType.Svg,
-            "textarea" => AccessibleControlType.Edit,
-            "option" => AccessibleControlType.ListItem,
+            "textarea" => AccessibleControlType.Textarea,
+            "option" => AccessibleControlType.ComboBox,
             "label" => AccessibleControlType.Label,
             "menu" => AccessibleControlType.Menu,
             "menuitem" => AccessibleControlType.MenuItem,
