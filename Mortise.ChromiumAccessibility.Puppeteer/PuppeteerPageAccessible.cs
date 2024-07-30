@@ -77,7 +77,7 @@ public sealed class PuppeteerPageAccessible(IBrowser browser, IPage page, IObjec
         return request.Result == "hello world";
     }
 
-    public async Task<BrowserAccessibility.Response<DomRect>> ElementFromPointAsync(Point location)
+    public async Task<BrowserAccessibility.Response<Dom>> ElementFromPointAsync(Point location)
     {
         var request = new ElementFromPointRequest(this);
         await request.ExecuteAsync(new JsFunction

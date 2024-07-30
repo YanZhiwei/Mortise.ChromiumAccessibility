@@ -27,9 +27,9 @@ public sealed class PuppeteerAccessibleDetector(ISystemInteraction systemInterac
                 .GetResult();
             var domRectangle = domRectResult.Ok == false || domRectResult.Result == null
                 ? boundingRectangle
-                : new Rectangle(domRectResult.Result.X + domRectResult.Result.FrameOffsetX,
-                    domRectResult.Result.Y + domRectResult.Result.FrameOffsetY, domRectResult.Result.Width,
-                    domRectResult.Result.Height);
+                : new Rectangle(domRectResult.Result.BoundingRect.X + domRectResult.Result.BoundingRect.FrameOffsetX,
+                    domRectResult.Result.BoundingRect.Y + domRectResult.Result.BoundingRect.FrameOffsetY, domRectResult.Result.BoundingRect.Width,
+                    domRectResult.Result.BoundingRect.Height);
             return new ChromiumAccessibleComponent
             {
                 Id = activePage.Url,
@@ -65,24 +65,23 @@ public sealed class PuppeteerAccessibleDetector(ISystemInteraction systemInterac
                 .ElementFromPointAsync(location with { X = webPoint.X, Y = webPoint.Y });
             var domRect = domRectResult?.Ok == false || domRectResult?.Result == null
                 ? boundingRectangle
-                : systemInteraction.WebPointToScreenRectangle(location, domRectResult.Result);
+                : systemInteraction.WebPointToScreenRectangle(location, domRectResult.Result.BoundingRect);
             domRect.Y += menuBarHeight;
             return new ChromiumAccessibleComponent
             {
                 Id = process.ProcessName,
                 BoundingRectangle = domRect,
-                ControlType = GetControlType(domRectResult)
+                ControlType = GetControlType(domRectResult.Result.TagName)
             };
         }
 
         return null;
     }
 
-    private AccessibleControlType GetControlType(Response<DomRect>? domRectResult)
+    private AccessibleControlType GetControlType(string tagName)
     {
-        if (domRectResult?.Ok == false || domRectResult?.Result == null)
+        if (string.IsNullOrEmpty(tagName))
             return AccessibleControlType.Unknown;
-        var tagName = domRectResult.Result.TagName;
         if (string.IsNullOrEmpty(tagName))
             return AccessibleControlType.Unknown;
 

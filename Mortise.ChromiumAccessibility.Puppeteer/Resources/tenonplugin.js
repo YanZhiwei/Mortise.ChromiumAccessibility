@@ -95,13 +95,17 @@ window.tenon_pluginsMap = {
     return {
       Frame: null,
       Result: {
-         x: foundElemRect.x + totalFrameOffset.x,
-         y: foundElemRect.y + totalFrameOffset.y,
-        height: foundElemRect.height,
-        width: foundElemRect.width,
-        frameOffsetX: totalFrameOffset.x,
-        frameOffsetY: totalFrameOffset.y,
-        tagName: foundElem.tagName.toLowerCase()
+        customId: customId,
+        tagName: foundElem.tagName.toLowerCase(),
+        iframeIndex: 1,
+        boundingRect: {
+          x: foundElemRect.x + totalFrameOffset.x,
+          y: foundElemRect.y + totalFrameOffset.y,
+          height: foundElemRect.height,
+          width: foundElemRect.width,
+          frameOffsetX: totalFrameOffset.x,
+          frameOffsetY: totalFrameOffset.y
+        }
       },
       Ok: true,
       IsNavigationRequest: false,

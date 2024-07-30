@@ -207,9 +207,9 @@ public partial class Form1 : Form
             var domRectResult = await _page.ElementFromPointAsync(_eleFromPoint);
             var domRectangle = domRectResult?.Ok == false || domRectResult?.Result == null
                 ? Rectangle.Empty
-                : new Rectangle(domRectResult.Result.X * 2 - 2880, domRectResult.Result.Y * 2 + 293,
-                    domRectResult.Result.Width * 2,
-                    domRectResult.Result.Height * 2);
+                : new Rectangle(domRectResult.Result.BoundingRect.X * 2 - 2880, domRectResult.Result.BoundingRect.Y * 2 + 293,
+                    domRectResult.Result.BoundingRect.Width * 2,
+                    domRectResult.Result.BoundingRect.Height * 2);
             _windowsHighlight.SetLocation(domRectangle, "test");
             AddLog($"elementFromPoint Result: {_serializer.SerializeObject(domRectangle)}");
         }
