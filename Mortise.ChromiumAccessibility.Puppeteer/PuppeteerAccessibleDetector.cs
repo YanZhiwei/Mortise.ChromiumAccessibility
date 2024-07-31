@@ -70,7 +70,7 @@ public sealed class PuppeteerAccessibleDetector(ISystemInteraction systemInterac
             {
                 Id = process.ProcessName,
                 BoundingRectangle = domRect,
-                ControlType = GetControlType(domRectResult.Result.TagName)
+                ControlType = GetControlType(domRectResult?.Result?.TagName)
             };
         }
 
