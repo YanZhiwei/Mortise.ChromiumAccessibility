@@ -36,7 +36,7 @@ public sealed class PuppeteerAccessible : ChromiumAccessible
         {
             ExecutablePath = _chromiumDescriptor.ExecutablePath,
             Headless = puppeteerLaunchOptions.Headless,
-            IgnoreHTTPSErrors = puppeteerLaunchOptions.IgnoreHttpsErrors,
+            //IgnoreHTTPSErrors = puppeteerLaunchOptions.IgnoreHttpsErrors,
             Timeout = (int)TimeSpan.FromSeconds(timeoutSeconds).TotalMilliseconds,
             DefaultViewport = null,
             Args = ["--start-maximized"]
