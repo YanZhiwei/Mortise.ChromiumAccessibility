@@ -43,13 +43,12 @@ public sealed class PuppeteerAccessibleDetector(ISystemInteraction systemInterac
     public async Task<ChromiumAccessibleComponent> FromHoveredElementAsync(ChromiumAccessible chromiumAccessible,
         Point location, Process process)
     {
-        var runningBrowsers = chromiumAccessible.GetBrowsers();
-        var targetBrowser = runningBrowsers.FirstOrDefault(c => c.IsConnected && c.Process.Id == process.Id);
-        if (targetBrowser != null)
+        try
         {
+            var runningBrowsers = chromiumAccessible.GetBrowsers();
+            var targetBrowser = runningBrowsers.FirstOrDefault(c => c.IsConnected && c.Process.Id == process.Id);
+            if (targetBrowser == null) return null;
             var activePage = await targetBrowser.GetActivePageAsync();
-            if (activePage == null)
-                return null;
             var boundingRectangle = chromiumAccessible.Context.GetBoundingRectangle();
             Debug.WriteLine(
                 $"boundingRectangle:{boundingRectangle.X},{boundingRectangle.Y},{boundingRectangle.Width},{boundingRectangle.Height}");
@@ -66,6 +65,7 @@ public sealed class PuppeteerAccessibleDetector(ISystemInteraction systemInterac
                 ? boundingRectangle
                 : systemInteraction.WebPointToScreenRectangle(location, domRectResult.Result.BoundingRect);
             domRect.Y += menuBarHeight;
+            Debug.WriteLine($"domRect:{domRect.X},{domRect.Y},{domRect.Width},{domRect.Height}");
             return new ChromiumAccessibleComponent
             {
                 Id = process.ProcessName,
@@ -73,8 +73,11 @@ public sealed class PuppeteerAccessibleDetector(ISystemInteraction systemInterac
                 ControlType = GetControlType(domRectResult?.Result?.TagName)
             };
         }
+        finally
+        {
+            Debug.WriteLine("FromHoveredElementAsync=========================");
+        }
 
-        return null;
     }
 
     private AccessibleControlType GetControlType(string tagName)
